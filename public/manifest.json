@@ -1,0 +1,11 @@
+{
+  "name": "Winteravontuur in Normandië 2026",
+  "short_name": "Normandië 2026",
+  "description": "Interactieve 16:9 gezinspresentatie voor Volker, Rosanne, Elivia, Cédric en Mattís",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0F1E2E",
+  "theme_color": "#0F1E2E",
+  "lang": "nl"
+}

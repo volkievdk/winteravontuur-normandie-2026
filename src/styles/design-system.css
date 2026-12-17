@@ -1,0 +1,616 @@
+/* ==========================================================================
+   Winteravontuur in Normandië 2026 — Editorial 16:9 Design System
+   Condé Nast Traveler × Apple Keynote × Gezinsreisgids
+   Native 4K-crisp 16:9 scaling (80rem × 45rem) with zero scrollbars
+   ========================================================================== */
+
+:root {
+  /* Core Normandy Palette */
+  --bg-light: #F7F3EB;
+  --bg-light-elevated: #FFFDF8;
+  --bg-light-warm: #EFE8DA;
+  --bg-dark: #0F1E2E;
+  --bg-dark-deep: #09131E;
+  --bg-dark-surface: rgba(20, 38, 56, 0.72);
+
+  /* Signature Accents */
+  --copper: #C98A3E;
+  --copper-soft: #DFAD6B;
+  --copper-tint: rgba(201, 138, 62, 0.13);
+  --teal: #1F7A7A;
+  --teal-soft: #2C9696;
+  --teal-tint: rgba(31, 122, 122, 0.12);
+  --terracotta: #B85D43;
+  --terracotta-tint: rgba(184, 93, 67, 0.12);
+  --volvo-red: #B8292F;
+  --volvo-red-tint: rgba(184, 41, 47, 0.12);
+
+  /* Typography Ink */
+  --ink-dark: #1E242B;
+  --ink-muted: #525B65;
+  --ink-subtle: #78828D;
+  --ink-cream: #FAF7F2;
+  --ink-cream-soft: rgba(250, 247, 242, 0.78);
+  --ink-cream-dim: rgba(250, 247, 242, 0.54);
+
+  /* Borders & Hairlines */
+  --line-light: rgba(30, 36, 43, 0.11);
+  --line-light-strong: rgba(30, 36, 43, 0.19);
+  --line-dark: rgba(250, 247, 242, 0.16);
+  --line-copper: rgba(201, 138, 62, 0.42);
+
+  /* Shadows */
+  --shadow-editorial: 0 0.75rem 2rem -0.5rem rgba(15, 30, 46, 0.12), 0 0.2rem 0.6rem rgba(15, 30, 46, 0.06);
+  --shadow-elevated: 0 1.25rem 3rem -0.75rem rgba(15, 30, 46, 0.22);
+  --shadow-photo: 0 1.4rem 3.2rem -0.8rem rgba(15, 30, 46, 0.28);
+
+  /* Fonts */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* 16:9 Stage Unit: 1rem = 16px at 1280×720, 24px at 1920×1080, 48px at 3840×2160 */
+  font-size: min(calc(100vw / 80), calc(100dvh / 45));
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #060C13;
+  color: var(--ink-dark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Cinema Theater Wrapper */
+.presentation-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #102030 0%, #050A10 100%);
+  overflow: hidden;
+}
+
+/* Exact 16:9 Stage (80rem × 45rem = 1280×720 logical pixels) */
+.presentation-stage {
+  position: relative;
+  width: 80rem;
+  height: 45rem;
+  overflow: hidden;
+  background: var(--bg-dark);
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.72);
+}
+
+/* Slide Canvas Base */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 80rem;
+  height: 45rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide--light {
+  background-color: var(--bg-light);
+  color: var(--ink-dark);
+}
+
+/* Subtle warm limestone linen paper grain for tactile editorial depth */
+.slide--light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 50% at 92% 8%, rgba(201, 138, 62, 0.085), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 6% 94%, rgba(31, 122, 122, 0.065), transparent 70%);
+}
+
+.slide--dark {
+  background-color: var(--bg-dark);
+  color: var(--ink-cream);
+}
+
+/* Editorial Content Container */
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 3.1rem 4rem 2.9rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography Hierarchy */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--copper);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.eyebrow--teal {
+  color: var(--teal);
+}
+
+.eyebrow--terracotta {
+  color: var(--terracotta);
+}
+
+.eyebrow--light {
+  color: var(--copper-soft);
+}
+
+.eyebrow-rule {
+  display: inline-block;
+  width: 1.75rem;
+  height: 0.1rem;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  color: var(--ink-dark);
+}
+
+.slide-title--hero {
+  font-size: 4.15rem;
+  color: var(--ink-cream);
+  letter-spacing: -0.022em;
+  text-shadow: 0 0.25rem 1.8rem rgba(6, 14, 24, 0.55);
+}
+
+.slide-title--xl {
+  font-size: 2.95rem;
+}
+
+.slide-title--lg {
+  font-size: 2.55rem;
+}
+
+.slide-title--light {
+  color: var(--ink-cream);
+}
+
+.slide-title em {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.slide-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.15rem; /* 18.4px at 1280×720 */
+  line-height: 1.48;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.slide-subtitle--light {
+  color: var(--ink-cream-soft);
+}
+
+.body-text {
+  font-size: 1.125rem; /* 18px at 1280×720 */
+  line-height: 1.45;
+}
+
+.mono-badge {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.38rem;
+  background: var(--bg-light-warm);
+  color: var(--ink-dark);
+  white-space: nowrap;
+}
+
+.mono-badge--copper {
+  background: var(--copper-tint);
+  color: #8D5A1D;
+}
+
+.mono-badge--teal {
+  background: var(--teal-tint);
+  color: #155959;
+}
+
+.mono-badge--terracotta {
+  background: var(--terracotta-tint);
+  color: #8E3F29;
+}
+
+.mono-badge--dark {
+  background: rgba(250, 247, 242, 0.14);
+  color: var(--ink-cream);
+  backdrop-filter: blur(8px);
+}
+
+/* Tactile Editorial Surfaces */
+.surface-card {
+  background: var(--bg-light-elevated);
+  border: 1px solid var(--line-light);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.surface-card--warm {
+  background: linear-gradient(145deg, #FFFDF9 0%, #F4ECE0 100%);
+  border: 1px solid rgba(201, 138, 62, 0.25);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.surface-glass {
+  background: rgba(12, 24, 38, 0.62);
+  border: 1px solid rgba(250, 247, 242, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 0.9rem;
+}
+
+/* Photo Frame */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-photo);
+  background: var(--bg-dark);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Buttons */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-editorial:hover {
+  transform: translateY(-0.08rem);
+}
+
+.btn-editorial:active {
+  transform: translateY(0);
+}
+
+.btn-editorial--copper {
+  background: var(--copper);
+  color: #FFFDF9;
+  box-shadow: 0 0.5rem 1.4rem rgba(201, 138, 62, 0.35);
+}
+
+.btn-editorial--copper:hover {
+  background: #B87B32;
+}
+
+.btn-editorial--glass {
+  background: rgba(250, 247, 242, 0.12);
+  color: var(--ink-cream);
+  border-color: rgba(250, 247, 242, 0.26);
+  backdrop-filter: blur(10px);
+}
+
+.btn-editorial--glass:hover {
+  background: rgba(250, 247, 242, 0.22);
+}
+
+/* ==========================================================================
+   HUD: Floating Auto-Hiding Navigation, French Music Bar & Progress
+   ========================================================================== */
+.hud-top {
+  position: absolute;
+  top: 1.05rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hud-top--quiet {
+  opacity: 0.28;
+}
+
+.hud-top:hover,
+.hud-top--active {
+  opacity: 1;
+}
+
+.hud-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: auto;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.25rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.hud-pill--dark {
+  background: rgba(15, 30, 46, 0.64);
+  color: var(--ink-cream);
+  border-color: rgba(250, 247, 242, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.hud-pill--dark:hover {
+  background: rgba(15, 30, 46, 0.85);
+  border-color: rgba(201, 138, 62, 0.55);
+}
+
+.hud-pill--light {
+  background: rgba(255, 253, 248, 0.82);
+  color: var(--ink-dark);
+  border-color: rgba(30, 36, 43, 0.13);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0.25rem 0.9rem rgba(15, 30, 46, 0.08);
+}
+
+.hud-pill--light:hover {
+  background: #FFFDF8;
+  border-color: rgba(201, 138, 62, 0.55);
+}
+
+.hud-icon-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  justify-content: center;
+}
+
+/* Equalizer Bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.13rem;
+  height: 0.85rem;
+}
+
+.eq-bar {
+  width: 0.16rem;
+  border-radius: 0.1rem;
+  background: var(--copper);
+  animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+
+.eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.72s; }
+.eq-bar:nth-child(3) { animation-delay: 0.42s; animation-duration: 0.84s; }
+
+.eq-bars--paused .eq-bar {
+  animation: none;
+  height: 0.25rem !important;
+  opacity: 0.5;
+}
+
+@keyframes eqBounce {
+  0% { height: 0.22rem; }
+  100% { height: 0.85rem; }
+}
+
+/* Side Navigation Arrows */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-arrow--left { left: 1.05rem; }
+.nav-arrow--right { right: 1.05rem; }
+
+.nav-arrow--dark {
+  background: rgba(15, 30, 46, 0.52);
+  color: var(--ink-cream);
+  border-color: rgba(250, 247, 242, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.nav-arrow--light {
+  background: rgba(255, 253, 248, 0.78);
+  color: var(--ink-dark);
+  border-color: rgba(30, 36, 43, 0.12);
+  box-shadow: 0 0.25rem 0.9rem rgba(15, 30, 46, 0.08);
+}
+
+.nav-arrow--quiet {
+  opacity: 0.16;
+}
+
+.nav-arrow:hover {
+  opacity: 1 !important;
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* Bottom Progress Bar */
+.progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.28rem;
+  z-index: 45;
+  background: rgba(128, 128, 128, 0.16);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--copper) 0%, var(--copper-soft) 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bottom subtle slide footer */
+.slide-footer-meta {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 4rem;
+  right: 4rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.slide-footer-meta--light {
+  color: rgba(30, 36, 43, 0.44);
+}
+
+.slide-footer-meta--dark {
+  color: rgba(250, 247, 242, 0.48);
+}
+
+/* ==========================================================================
+   Modal Overlays (Grid Overview, Music Drawer, Samsung TV Guide)
+   ========================================================================== */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  background: rgba(9, 19, 30, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2rem;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 72rem;
+  max-height: 40.5rem;
+  background: #F7F3EB;
+  color: var(--ink-dark);
+  border-radius: 1.2rem;
+  border: 1px solid rgba(250, 247, 242, 0.2);
+  box-shadow: 0 2.5rem 5rem rgba(0, 0, 0, 0.5);
+  padding: 2.1rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-panel--dark {
+  background: #102133;
+  color: var(--ink-cream);
+  border-color: rgba(201, 138, 62, 0.3);
+}
+
+/* Focus visibility for Samsung TV Remote D-Pad & Keyboard */
+button:focus-visible {
+  outline: 0.18rem solid var(--copper);
+  outline-offset: 0.14rem;
+}
+
+/* Twinkling winter stars on Slide 12 */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 999px;
+  background: #FFF6E0;
+  box-shadow: 0 0 0.55rem rgba(255, 232, 178, 0.85);
+  animation: twinkle var(--dur, 3.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Subtle portrait phone helper banner outside stage */
+.rotate-hint {
+  display: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .rotate-hint {
+    position: fixed;
+    bottom: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: rgba(15, 30, 46, 0.88);
+    border: 1px solid rgba(201, 138, 62, 0.45);
+    color: #FAF7F2;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
