@@ -26,7 +26,7 @@ export interface MapLocation {
   details: string[];
   accent: 'copper' | 'teal' | 'terracotta' | 'volvo';
   x: number; // SVG 0..760
-  y: number; // SVG 0..420
+  y: number; // SVG 0..410
   isBase?: boolean;
 }
 
@@ -38,18 +38,18 @@ export interface RestaurantCardData {
   location: string;
   rating: string;
   accent: 'copper' | 'teal' | 'terracotta';
+  lunchHighlight?: {
+    name: string;
+    location: string;
+    rating: string;
+    note: string;
+  };
   dishes: string;
   whyGreat: string;
   alternatives: {
     name: string;
     note: string;
   }[];
-  lunchPair?: {
-    name: string;
-    location: string;
-    rating?: string;
-    note: string;
-  };
 }
 
 export interface ChecklistItem {
@@ -101,7 +101,7 @@ export const SLIDES: SlideMeta[] = [
     id: 2,
     slug: 'cijfers',
     shortTitle: 'Ons tripje in cijfers',
-    subtitle: '4 dagen · 544 km · 3+ plonzen · 0× koken',
+    subtitle: '4 dagen · 544 km · Elke dag zwemmen · 0× koken',
     theme: 'light',
     dayBadge: 'OVERZICHT',
     thumbnail: './images/volvo-v60-roadtrip.jpg',
@@ -128,7 +128,7 @@ export const SLIDES: SlideMeta[] = [
     id: 5,
     slug: 'vier-dagen',
     shortTitle: 'Het grote 4-dagenplan',
-    subtitle: 'Van roadtrip tot Kasteel Gaillard',
+    subtitle: 'Van roadtrip tot relaxt naar huis',
     theme: 'light',
     dayBadge: 'PLANNING',
     thumbnail: './images/rouen-medieval.jpg',
@@ -146,10 +146,10 @@ export const SLIDES: SlideMeta[] = [
     id: 7,
     slug: 'dag-2',
     shortTitle: 'Dag 2 · Ma 28 dec',
-    subtitle: 'Biotropica jungle & zwemcomplex Caséo',
+    subtitle: 'Kasteel Gaillard & tropisch Biotropica',
     theme: 'light',
     dayBadge: 'DAG 2',
-    thumbnail: './images/biotropica-jungle.jpg',
+    thumbnail: './images/chateau-gaillard.jpg',
   },
   {
     id: 8,
@@ -164,10 +164,10 @@ export const SLIDES: SlideMeta[] = [
     id: 9,
     slug: 'dag-4',
     shortTitle: 'Dag 4 · Wo 30 dec',
-    subtitle: 'Kasteel Gaillard & terugreis',
+    subtitle: 'Ochtendduik, uitchecken & op tijd thuis',
     theme: 'light',
     dayBadge: 'DAG 4',
-    thumbnail: './images/chateau-gaillard.jpg',
+    thumbnail: './images/resort-pool-manor.jpg',
   },
   {
     id: 10,
@@ -209,7 +209,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     details: [
       'Volle tank, snacks & playlist klaar in de rode Volvo V60',
       'Heenreis via Antwerpen, Gent, Lille & Amiens (A29)',
-      'Terugreis op woensdag 30 december: 545 km',
+      'Terugreis op woensdag 30 dec (10:00–17:30): op tijd thuis!',
     ],
     accent: 'volvo',
     x: 648,
@@ -221,48 +221,48 @@ export const MAP_LOCATIONS: MapLocation[] = [
     subtitle: 'Club Wyndham Normandy · Thuisbasis',
     driveTime: '0 min · Direct aan de Seine',
     distance: 'Karma Manoir des Deux Amants',
-    highlight: 'Ons ruime 2-slaapkamerappartement met eigen verwarmd binnenzwembad, bubbelbad & games room.',
+    highlight: 'Onze thuisbasis met eigen verwarmd binnenzwembad, bubbelbad & Le Moulin de Connelles op 150 m lopen.',
     details: [
       '40B Route d’Amfreville-Sous-les-Monts',
-      'Binnenzwembad elke dag open 09:00–21:00',
-      'Gratis parkeren voor onze rode Volvo V60',
+      'Eigen binnenzwembad & bubbelbad elke dag open 09:00–21:00',
+      'Le Moulin de Connelles (4,7★) op slechts 150 meter wandelen',
     ],
     accent: 'copper',
-    x: 344,
-    y: 256,
+    x: 356,
+    y: 262,
     isBase: true,
+  },
+  {
+    id: 'les-andelys',
+    name: 'Les Andelys',
+    subtitle: 'Kasteel Gaillard & Lm La Brasserie',
+    driveTime: '29 min vanaf resort',
+    distance: 'ca. 22 km',
+    highlight: 'Maandagochtend bij daglicht: 12e-eeuwse kasteelruïne 90 meter boven de Seine-bocht & gezellige brasserielunch.',
+    details: [
+      'Buitenburcht & panoramisch uitzichtpunt gratis toegankelijk',
+      'Lunch bij Lm La Brasserie (4,7★, maandag 08:00–16:00)',
+      'Daarna 45 min doorrijden naar de warme kas van Biotropica',
+    ],
+    accent: 'copper',
+    x: 496,
+    y: 304,
   },
   {
     id: 'val-de-reuil',
     name: 'Val-de-Reuil',
-    subtitle: 'Biotropica, Au Bureau & The Factory',
+    subtitle: 'Biotropica, Au Bureau, Le Comptoir du Malt & Le Sabaidee',
     driveTime: '17–23 min vanaf resort',
     distance: 'ca. 14 km',
-    highlight: 'Tropische binnendierentuin Biotropica én onze dinerplek op zondagavond (Au Bureau).',
+    highlight: 'Tropische binnendierentuin Biotropica én onze gezelligste dineradressen op nog geen 20 minuten rijden.',
     details: [
-      'Biotropica Animal Gardens: verwarmde kas + buitenpark',
-      'Au Bureau: gezellige brasserie-pub voor zondagavond',
-      'The Factory Sports Café: maandaglunch na de jungle',
+      'Biotropica Animal Gardens: verwarmde kas + buitenpark (tot 17:30)',
+      'Au Bureau (4,4★ · zo) & Le Comptoir du Malt (4,3★ · ma)',
+      'Thais diner bij Le Sabaidee (4,7★) & croissants bij Aux 4 saisons',
     ],
     accent: 'teal',
-    x: 248,
-    y: 238,
-  },
-  {
-    id: 'louviers',
-    name: 'Louviers',
-    subtitle: 'Caséo Zwemcomplex & Culinaire Toppers',
-    driveTime: '19–20 min vanaf resort',
-    distance: 'ca. 16 km',
-    highlight: 'Groot recreatiebad Caséo, toprestaurant 55 Signature (4,9★) en La Crêperie des Drapiers.',
-    details: [
-      'Complexe aquatique Caséo (kerstvakantie 09:30–20:00)',
-      '55 Signature Restaurant (4,9★) op maandagavond',
-      'La Crêperie des Drapiers of QENTINA op dinsdagavond',
-    ],
-    accent: 'teal',
-    x: 232,
-    y: 318,
+    x: 238,
+    y: 256,
   },
   {
     id: 'rouen',
@@ -270,89 +270,88 @@ export const MAP_LOCATIONS: MapLocation[] = [
     subtitle: 'Middeleeuwse Hoofdstad van Normandië',
     driveTime: '50 min vanaf resort',
     distance: 'ca. 41 km',
-    highlight: 'Historial Jeanne d’Arc, hoogste kathedraal van Frankrijk, Gros-Horloge & vakwerkhuizen.',
+    highlight: 'Historial Jeanne d’Arc, hoogste kathedraal van Frankrijk, Gros-Horloge & middeleeuwse vakwerkhuizen.',
     details: [
       'Bonus zo 27 dec: allerlaatste dag kerstmarkt Rouen Givrée!',
-      'Di 29 dec: compacte wandelronde van 1,5 km + Les Fils à Maman',
-      'Vergeet de Crit’Air-milieusticker op de Volvo niet!',
+      'Di 29 dec: wandelronde 1,5 km + Les Fils à Maman / Crêperie',
+      'Vergeet de Crit’Air-milieusticker op de rode Volvo V60 niet!',
     ],
     accent: 'terracotta',
     x: 168,
-    y: 138,
-  },
-  {
-    id: 'les-andelys',
-    name: 'Les Andelys',
-    subtitle: 'Kasteel Gaillard boven de Seine',
-    driveTime: '29 min vanaf resort',
-    distance: 'ca. 22 km',
-    highlight: 'Spectaculaire burchtruïne op krijtrotsen, 90 meter hoog boven de beroemde Seine-bocht.',
-    details: [
-      'Woensdagochtend 30 december als avontuurlijke finale',
-      'Gratis buitenburcht met panoramisch uitzicht',
-      'Afscheidslunch bij Lm La Brasserie of La Table Normande',
-    ],
-    accent: 'copper',
-    x: 472,
-    y: 294,
+    y: 136,
   },
 ];
 
 export const RESTAURANTS: RestaurantCardData[] = [
   {
-    id: 'au-bureau',
-    dayLabel: 'Zondagavond · 27 dec',
+    id: 'zondag-au-bureau',
+    dayLabel: 'Zondag · 27 dec',
     mealLabel: 'Diner na de roadtrip',
     name: 'Au Bureau',
     location: 'Val-de-Reuil · 17 min',
     rating: '4,4★',
     accent: 'copper',
     dishes: 'Burgers, fish & chips, pasta, flammekueche & kindermenu’s',
-    whyGreat: 'Gezellige brasserie-pub met informele sfeer — ideaal na 5,5 uur rijden en de eerste plons.',
+    whyGreat: 'Zondag doorlopend open (11:30–23:00) — relaxte brasserie-pub na 5,5 uur rijden en de eerste plons.',
     alternatives: [
-      { name: 'Le Moulin de Connelles', note: 'Op slechts 150 m lopen van ons resort (chiquer)' },
-      { name: 'Pizza afhalen in Louviers', note: 'Relaxt op de bank in het appartement als iedereen moe is' },
+      {
+        name: 'Le Moulin de Connelles (4,7★)',
+        note: 'Plan B op slechts 150 m lopen van ons resort als niemand meer wil rijden',
+      },
     ],
   },
   {
-    id: '55-signature',
+    id: 'maandag-comptoir-du-malt',
     dayLabel: 'Maandag · 28 dec',
-    mealLabel: 'Diner na jungle & zwemmen',
-    name: '55 Signature Restaurant',
-    location: 'Louviers · 19 min',
-    rating: '4,9★',
+    mealLabel: 'Diner na kasteel & jungle',
+    name: 'Le Comptoir du Malt',
+    location: 'Val-de-Reuil · 18 min',
+    rating: '4,3★',
     accent: 'teal',
-    dishes: 'Verfijnde moderne Franse bistro-keuken met topbeoordelingen',
-    whyGreat: 'De hoogst beoordeelde parel van Louviers — heerlijk bijkomen na Biotropica en zwemcomplex Caséo.',
-    lunchPair: {
-      name: 'The Factory Sports Café',
-      location: 'Val-de-Reuil · 13:15',
-      note: 'Burgers, croques & frisse salades tussen Biotropica en Caséo',
+    lunchHighlight: {
+      name: 'Lm La Brasserie',
+      location: 'Les Andelys',
+      rating: '4,7★',
+      note: 'Sfeervolle brasserielunch na Kasteel Gaillard (ma 08:00–16:00)',
     },
+    dishes: 'Gezellige gezinsbrasserie met ribs, burgers & kindermenu’s',
+    whyGreat: 'Maandagavond open (18:00–22:30) — lekker uitgebreid eten na onze duik in het eigen zwembad.',
     alternatives: [
-      { name: 'PIZZA FACTORY', note: 'Lekkere pizza’s afhalen als de kinderen rozig zijn van het zwemmen' },
-      { name: 'Boulangerie aux 4 saisons', note: 'Ochtendtip: verse warme croissants als alternatief voor de ontbijttray' },
+      {
+        name: 'Le Moulin de Connelles (4,7★)',
+        note: 'Op 150 m lopen van het resort als sfeervol alternatief dichtbij',
+      },
+      {
+        name: 'Boulangerie aux 4 saisons',
+        note: 'Ochtendtip in Val-de-Reuil voor warme verse croissants',
+      },
     ],
   },
   {
-    id: 'creperie-drapiers',
+    id: 'dinsdag-afsluiting',
     dayLabel: 'Dinsdag · 29 dec',
-    mealLabel: 'Normandisch afsluitingsdiner',
-    name: 'La Crêperie des Drapiers',
-    location: 'Louviers · 19 min',
+    mealLabel: 'Feestelijk afsluitingsdiner',
+    name: 'Le Moulin de Connelles',
+    location: 'Connelles · 150 m lopen',
     rating: '4,7★',
     accent: 'terracotta',
-    dishes: 'Authentieke hartige boekweit-galettes & zoete Normandische crêpes',
-    whyGreat: 'Echt Frans genieten op onze laatste avond, na een magische dag in Rouen en het bubbelbad.',
-    lunchPair: {
+    lunchHighlight: {
       name: 'Les Fils à Maman',
-      location: 'Rouen · 12:00',
+      location: 'Rouen',
       rating: '4,5★',
-      note: 'Huisgemaakte cordon bleu, burgers, krokante kroketjes & grote desserts (alt: Brasserie Chéri)',
+      note: 'Comfort food & grote desserts (of brunch bij Café crème, 4,8★)',
     },
+    dishes: 'Verfijnd Normandisch dineren direct aan de Seine — op 2 minuten wandelen',
+    whyGreat: 'Heerlijk dichtbij na het zwemmen, óf kies op de avond zelf voor Thais of crêpes in Rouen!',
     alternatives: [
-      { name: 'QENTINA (4,9★)', note: 'Ambachtelijke houtovenpizza’s in Louviers — topalternatief voor de hele familie!' },
-      { name: 'Café crème (4,8★)', note: 'Ochtendoptie in Rouen voor een luxe ontbijt of brunch' },
+      {
+        name: 'Le Sabaidee (4,7★ · Val-de-Reuil)',
+        note: 'Uitstekend Thais restaurant op 18 min rijden na het zwemmen',
+      },
+      {
+        name: 'La Régalière / Crêperie Rouennaise (4,7★)',
+        note: 'Normandische crêpes in Rouen (17:30 of 19:00) + daarna avondduik tot 21:00',
+      },
     ],
   },
 ];
@@ -373,8 +372,8 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   {
     id: 'res-diner',
     group: 'ouders',
-    title: 'Dinsdagdiner reserveren',
-    note: 'La Crêperie des Drapiers of QENTINA voor 5 personen (19:00)',
+    title: 'Maandag-/dinsdagdiner reserveren',
+    note: 'Le Comptoir du Malt / Le Moulin de Connelles / Crêperie Rouennaise (5 pers.)',
   },
   {
     id: 'annuleercheck',
@@ -385,25 +384,25 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   {
     id: 'zwemspullen',
     group: 'gezin',
-    title: 'Zwemspullen bovenin de tas',
-    note: 'Voor de eerste plons op dag 1 direct na het inchecken!',
+    title: 'Zwemspullen & slippers bovenin de tas',
+    note: 'Voor de plons op dag 1 direct na het inchecken!',
   },
   {
-    id: 'strakke-zwembroek',
+    id: 'badlakens',
     group: 'gezin',
-    title: 'Strakke zwembroeken inpakken',
-    note: 'Voor Volker, Cédric & Mattís — streng verplicht bij zwemcomplex Caséo!',
+    title: 'Extra badlakens / badjassen',
+    note: 'Lekker warm teruglopen van ons eigen verwarmde zwembad',
   },
   {
     id: 'winterkleding',
     group: 'gezin',
-    title: 'Warme winterjassen, mutsen & wandelschoenen',
-    note: 'Voor het slenteren door Rouen & op de krijtrotsen van Kasteel Gaillard',
+    title: 'Warme winterjassen, mutsen & fijne wandelschoenen',
+    note: 'Voor de klim bij Kasteel Gaillard & het slenteren door Rouen',
   },
   {
     id: 'roadtrip',
     group: 'gezin',
     title: 'Roadtrip-entertainment & snacks',
-    note: 'Voor 5,5 uur gezellig rijden in de rode Volvo V60',
+    note: 'Voor de gezellige autorit in de rode Volvo V60',
   },
 ];

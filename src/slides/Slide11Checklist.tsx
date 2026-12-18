@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Check, ClipboardCheck, Backpack, RotateCcw, Sparkles } from 'lucide-react';
 import { CHECKLIST_ITEMS } from '../data/presentationData';
 
-const CHECKLIST_STORAGE_KEY = 'normandie2026_checklist_v1';
+const CHECKLIST_STORAGE_KEY = 'normandie2026_checklist_v2';
 
 export const Slide11Checklist: React.FC = () => {
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {

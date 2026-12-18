@@ -36,14 +36,14 @@ export const Slide04Map: React.FC = () => {
           </div>
           <p
             style={{
-              maxWidth: '28rem',
+              maxWidth: '30rem',
               textAlign: 'right',
-              fontSize: '1.02rem',
+              fontSize: '1rem',
               color: 'var(--ink-muted)',
               lineHeight: 1.4,
             }}
           >
-            Een ontspannen rit vanuit Hilversum, en ter plaatse vrijwel alles op{' '}
+            Geen drukke omwegen: vanaf onze thuisbasis aan de Seine ligt elk hoogtepunt op{' '}
             <strong style={{ color: 'var(--ink-dark)' }}>17 tot 50 minuten</strong> rijden.
           </p>
         </motion.div>
@@ -145,7 +145,7 @@ export const Slide04Map: React.FC = () => {
 
               {/* Main A29 Roadtrip Curve: Hilversum -> Connelles */}
               <path
-                d="M 648 66 C 590 132, 505 162, 344 256"
+                d="M 648 66 C 590 132, 512 168, 356 262"
                 fill="none"
                 stroke="#B8292F"
                 strokeOpacity="0.45"

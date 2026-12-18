@@ -15,20 +15,20 @@ const DAYS = [
     image: './images/volvo-v60-roadtrip.jpg',
     items: [
       'Rit Hilversum → Connelles (+ evt. laatste dag kerstmarkt Rouen)',
-      'Eerste duik in het resortzwembad',
-      'Diner: Au Bureau (Val-de-Reuil)',
+      'Eerste duik op ons eigen complex',
+      'Diner: Au Bureau (Val-de-Reuil) of Le Moulin de Connelles',
     ],
   },
   {
     slideIndex: 6, // Slide 7
     day: 'DAG 2 · MA 28 DEC',
-    title: 'Jungle & Zwemfestijn',
+    title: 'Kasteel & Jungle',
     accent: '#1F7A7A',
-    image: './images/biotropica-jungle.jpg',
+    image: './images/chateau-gaillard.jpg',
     items: [
-      'Tropische dierentuin Biotropica',
-      'Groot zwemcomplex Caséo (Louviers)',
-      'Diner: 55 Signature (Louviers)',
+      'Ochtend: Kasteel Gaillard & lunch in Les Andelys',
+      'Middag: Tropische kas Biotropica (Val-de-Reuil)',
+      'Eigen zwembad & diner bij Le Comptoir du Malt',
     ],
   },
   {
@@ -39,20 +39,20 @@ const DAYS = [
     image: './images/rouen-medieval.jpg',
     items: [
       'Historial Jeanne d’Arc, Kathedraal & Gros-Horloge',
-      'Opwarmen in zwembad & bubbelbad op het resort',
-      'Diner: La Crêperie des Drapiers (of QENTINA)',
+      'Opwarmen in ons eigen zwembad & bubbelbad',
+      'Afsluitingsdiner: Crêpes in Rouen, Le Moulin de Connelles of Le Sabaidee',
     ],
   },
   {
     slideIndex: 8, // Slide 9
     day: 'DAG 4 · WO 30 DEC',
-    title: 'Kasteel & Naar Huis',
+    title: 'Relaxt Naar Huis',
     accent: '#0F1E2E',
-    image: './images/chateau-gaillard.jpg',
+    image: './images/resort-pool-manor.jpg',
     items: [
-      'Uitzicht bij Kasteel Gaillard (Les Andelys)',
-      'Laatste Franse lunch aan de Seine',
-      'Terugreis naar Hilversum in de rode Volvo V60',
+      'Optioneel korte ochtendduik (09:00) & uitchecken (10:00)',
+      'Relaxte terugreis met lunchstop onderweg',
+      'Ruim vóór het avondeten weer thuis in Hilversum (~17:30)',
     ],
   },
 ];
@@ -60,7 +60,7 @@ const DAYS = [
 export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
   return (
     <div className="slide slide--light">
-      <div className="slide-inner" style={{ paddingTop: '3.9rem', justifyContent: 'space-between' }}>
+      <div className="slide-inner" style={{ paddingTop: '3.85rem', paddingBottom: '2.8rem', justifyContent: 'space-between' }}>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -93,7 +93,7 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
             gap: '1.25rem',
-            marginTop: '1.5rem',
+            marginTop: '1.35rem',
             flex: 1,
             minHeight: 0,
           }}
@@ -119,7 +119,7 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
               }}
             >
               {/* Photo Header */}
-              <div style={{ position: 'relative', height: '10.6rem', width: '100%', overflow: 'hidden' }}>
+              <div style={{ position: 'relative', height: '10.2rem', width: '100%', overflow: 'hidden', flexShrink: 0 }}>
                 <img
                   src={d.image}
                   alt={d.title}
@@ -154,7 +154,7 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
               {/* Card Body */}
               <div
                 style={{
-                  padding: '1.2rem 1.25rem 1.25rem',
+                  padding: '1.1rem 1.2rem 1.15rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -165,7 +165,7 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
                   <h3
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '1.48rem',
+                      fontSize: '1.44rem',
                       fontWeight: 700,
                       color: 'var(--ink-dark)',
                       lineHeight: 1.15,
@@ -177,10 +177,10 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
                   <ul
                     style={{
                       listStyle: 'none',
-                      marginTop: '1rem',
+                      marginTop: '0.88rem',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '0.78rem',
+                      gap: '0.68rem',
                     }}
                   >
                     {d.items.map((item) => (
@@ -189,20 +189,20 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
                         style={{
                           display: 'flex',
                           alignItems: 'flex-start',
-                          gap: '0.55rem',
-                          fontSize: '0.97rem',
-                          lineHeight: 1.38,
+                          gap: '0.52rem',
+                          fontSize: '0.94rem',
+                          lineHeight: 1.36,
                           color: 'var(--ink-muted)',
                         }}
                       >
                         <span
                           style={{
-                            width: '0.42rem',
-                            height: '0.42rem',
+                            width: '0.4rem',
+                            height: '0.4rem',
                             borderRadius: '999px',
                             background: d.accent,
                             flexShrink: 0,
-                            marginTop: '0.45rem',
+                            marginTop: '0.42rem',
                           }}
                         />
                         <span>{item}</span>
@@ -213,14 +213,14 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
 
                 <div
                   style={{
-                    marginTop: '1rem',
-                    paddingTop: '0.75rem',
+                    marginTop: '0.85rem',
+                    paddingTop: '0.7rem',
                     borderTop: '1px solid var(--line-light)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.78rem',
+                    fontSize: '0.76rem',
                     fontWeight: 600,
                     color: d.accent,
                   }}

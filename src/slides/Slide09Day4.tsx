@@ -1,332 +1,292 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Castle, Home, Clock, Utensils, Car, Luggage } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Waves, KeyRound, Car, Home, Sparkles, Utensils } from 'lucide-react';
+
+const STEPS = [
+  {
+    time: '08:30 – 09:45',
+    title: 'Laatste ontbijt & optionele afscheidsduik',
+    desc: 'Het zwembad opent om 09:00 voor wie nog één keer wil plonzen; spullen inpakken en appartement netjes opleveren.',
+    icon: Waves,
+    accent: 'var(--teal)',
+    tint: 'var(--teal-tint)',
+  },
+  {
+    time: '10:00',
+    title: 'Uitchecken bij Club Wyndham Normandy',
+    desc: 'Sleutels inleveren, koffers in de rode Volvo V60 en rustig op weg naar huis.',
+    icon: KeyRound,
+    accent: 'var(--copper)',
+    tint: 'var(--copper-tint)',
+  },
+  {
+    time: '10:00 – 17:30',
+    title: 'Terugreis Connelles → Hilversum',
+    desc: '545 km (~6u 32m rijtijd + een relaxte lunchstop onderweg). Netjes rond etenstijd weer thuis!',
+    icon: Car,
+    accent: 'var(--volvo-red)',
+    tint: 'var(--volvo-red-tint)',
+  },
+];
 
 export const Slide09Day4: React.FC = () => {
-  const [route, setRoute] = useState<'A' | 'B'>('A');
-
   return (
     <div className="slide slide--light">
-      <div className="slide-inner" style={{ paddingTop: '3.75rem', paddingBottom: '2.75rem', justifyContent: 'space-between' }}>
-        {/* Header + Interactive Route Toggle */}
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1.5rem' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="eyebrow">
-              <span className="eyebrow-rule" />
-              DAG 4 · WOENSDAG 30 DECEMBER
-            </div>
-            <h2 className="slide-title slide-title--xl" style={{ marginTop: '0.4rem' }}>
-              Kasteel boven de Seine &amp; <em>Naar Huis</em>
-            </h2>
-          </motion.div>
-
-          {/* Interactive Toggle Switch */}
-          <div
-            role="tablist"
-            aria-label="Kies terugreisroute"
-            style={{
-              display: 'inline-flex',
-              padding: '0.3rem',
-              borderRadius: '999px',
-              background: 'var(--bg-light-warm)',
-              border: '1px solid var(--line-light-strong)',
-              gap: '0.26rem',
-            }}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={route === 'A'}
-              onClick={() => setRoute('A')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.54rem 1.1rem',
-                borderRadius: '999px',
-                border: 'none',
-                cursor: 'pointer',
-                fontFamily: 'var(--font-body)',
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                background: route === 'A' ? 'var(--bg-dark)' : 'transparent',
-                color: route === 'A' ? '#FFFDF9' : 'var(--ink-muted)',
-                transition: 'all 0.22s ease',
-              }}
-            >
-              <Castle size={16} />
-              Met Kasteelstop (aanrader)
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={route === 'B'}
-              onClick={() => setRoute('B')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.54rem 1.1rem',
-                borderRadius: '999px',
-                border: 'none',
-                cursor: 'pointer',
-                fontFamily: 'var(--font-body)',
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                background: route === 'B' ? 'var(--teal)' : 'transparent',
-                color: route === 'B' ? '#FFFDF9' : 'var(--ink-muted)',
-                transition: 'all 0.22s ease',
-              }}
-            >
-              <Home size={16} />
-              Snel naar huis
-            </button>
+      <div
+        className="slide-inner"
+        style={{ paddingTop: '3.75rem', paddingBottom: '2.75rem', justifyContent: 'space-between' }}
+      >
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="eyebrow">
+            <span className="eyebrow-rule" />
+            DAG 4 · WOENSDAG 30 DECEMBER · GEEN HAAST
           </div>
-        </div>
+          <h2 className="slide-title slide-title--xl" style={{ marginTop: '0.4rem' }}>
+            Ochtendduik, Uitchecken &amp; <em>Op Tijd Thuis</em>
+          </h2>
+        </motion.div>
 
-        {/* Main Split Content */}
+        {/* Warm Explanation Strip */}
+        <motion.div
+          className="surface-card--warm"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+          style={{
+            marginTop: '0.95rem',
+            padding: '0.88rem 1.3rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.8rem',
+          }}
+        >
+          <Sparkles size={19} color="var(--copper)" style={{ flexShrink: 0 }} />
+          <p style={{ fontSize: '1.02rem', color: 'var(--ink-dark)', lineHeight: 1.4 }}>
+            <strong>Waarom deze dag zo fijn is:</strong> Doordat we Les Andelys al op maandag hebben
+            gezien, hoeven we op woensdag niet te haasten én zijn we{' '}
+            <strong>ruim vóór het avondeten weer thuis in Hilversum!</strong>
+          </p>
+        </motion.div>
+
+        {/* Main Split: Left 3-Step Timeline + Right Photo & Arrival Indicator */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.12fr 1fr',
-            gap: '1.85rem',
-            marginTop: '1.1rem',
+            gridTemplateColumns: '1.16fr 1fr',
+            gap: '1.9rem',
+            marginTop: '1.15rem',
             flex: 1,
             minHeight: 0,
           }}
         >
-          {/* Left: Panoramic Château Gaillard Photo */}
-          <motion.div
-            className="photo-frame"
-            initial={{ opacity: 0, x: -18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            style={{ height: '100%' }}
+          {/* Left: Clean 3-Step Timeline */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '0.9rem',
+              position: 'relative',
+              paddingLeft: '1.2rem',
+            }}
           >
-            <img
-              src="./images/chateau-gaillard.jpg"
-              alt="Kasteel Gaillard hoog op de krijtrotsen boven de bocht van de Seine bij Les Andelys"
-            />
             <div
               style={{
                 position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(180deg, transparent 56%, rgba(15,30,46,0.84) 100%)',
+                left: '1.18rem',
+                top: '1.8rem',
+                bottom: '1.8rem',
+                width: '2px',
+                background: 'linear-gradient(180deg, var(--teal) 0%, var(--copper) 50%, var(--volvo-red) 100%)',
+                opacity: 0.35,
               }}
             />
-            <div
+
+            {STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              return (
+                <motion.div
+                  key={step.time}
+                  className="surface-card"
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.14 + idx * 0.1, duration: 0.48 }}
+                  style={{
+                    padding: '1.1rem 1.3rem',
+                    marginLeft: '1.1rem',
+                    position: 'relative',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.95rem',
+                    flex: 1,
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: '-1.55rem',
+                      top: '1.55rem',
+                      width: '0.88rem',
+                      height: '0.88rem',
+                      borderRadius: '999px',
+                      background: step.accent,
+                      border: '2px solid var(--bg-light)',
+                      boxShadow: '0 0 0 2px rgba(30,36,43,0.1)',
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      width: '2.55rem',
+                      height: '2.55rem',
+                      borderRadius: '0.7rem',
+                      background: step.tint,
+                      color: step.accent,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Icon size={20} />
+                  </div>
+
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+                      <span className="mono-badge" style={{ background: step.tint, color: step.accent }}>
+                        {step.time}
+                      </span>
+                      <strong style={{ fontSize: '1.08rem', color: 'var(--ink-dark)' }}>{step.title}</strong>
+                    </div>
+                    <p style={{ fontSize: '0.96rem', color: 'var(--ink-muted)', marginTop: '0.35rem', lineHeight: 1.42 }}>
+                      {step.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Right: Calm Visual + Arrival Indicator Card */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem', minHeight: 0 }}>
+            <motion.div
+              className="photo-frame"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              style={{ flex: 1, minHeight: 0 }}
+            >
+              <img
+                src="./images/volvo-v60-roadtrip.jpg"
+                alt="Rode Volvo V60 op de rustige terugreis vanuit Normandië naar Hilversum"
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, transparent 54%, rgba(15,30,46,0.84) 100%)',
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: '1rem',
+                  left: '1.2rem',
+                  right: '1.2rem',
+                  color: 'var(--ink-cream)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.18rem' }}>
+                  Ontspannen terug in de rode Volvo V60
+                </span>
+                <span className="mono-badge mono-badge--dark">545 km</span>
+              </div>
+            </motion.div>
+
+            {/* Arrival Indicator Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.34, duration: 0.55 }}
               style={{
-                position: 'absolute',
-                left: '1.4rem',
-                right: '1.4rem',
-                bottom: '1.2rem',
+                padding: '1.15rem 1.4rem',
+                borderRadius: '0.95rem',
+                background: 'linear-gradient(135deg, #15283C 0%, #0F1E2E 100%)',
                 color: 'var(--ink-cream)',
+                border: '1px solid rgba(201, 138, 62, 0.45)',
+                boxShadow: 'var(--shadow-elevated)',
               }}
             >
               <div
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.74rem',
+                  fontSize: '0.72rem',
                   letterSpacing: '0.13em',
                   color: 'var(--copper-soft)',
+                  marginBottom: '0.7rem',
                 }}
               >
-                LES ANDELYS · 90 METER BOVEN DE SEINE
+                AANKOMST-INDICATOR · WOENSDAG 30 DECEMBER
               </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.58rem',
-                  fontWeight: 700,
-                  marginTop: '0.18rem',
-                }}
-              >
-                Château Gaillard · <em>Panoramische Finale</em>
-              </div>
-            </div>
-          </motion.div>
 
-          {/* Right: Morning Prep + Active Route Details */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.78rem', minHeight: 0 }}>
-            {/* Morning Card */}
-            <div
-              className="surface-card--warm"
-              style={{
-                padding: '0.82rem 1.15rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.8rem',
-              }}
-            >
-              <div
-                style={{
-                  width: '2.3rem',
-                  height: '2.3rem',
-                  borderRadius: '0.62rem',
-                  background: 'var(--copper-tint)',
-                  color: 'var(--copper)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <Luggage size={18} />
-              </div>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span className="mono-badge mono-badge--copper">08:30 – 09:45</span>
-                  <strong style={{ fontSize: '1rem' }}>Ochtend &amp; Uitchecken</strong>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem' }}>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: 700 }}>10:00</div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--ink-cream-soft)' }}>Connelles</div>
                 </div>
-                <div style={{ fontSize: '0.91rem', color: 'var(--ink-muted)', marginTop: '0.16rem' }}>
-                  Laatste ontbijt, koffers in de rode Volvo V60 en uiterlijk <strong>10:00</strong> uitchecken.
-                </div>
-              </div>
-            </div>
 
-            {/* Dynamic Route A or Route B Panel */}
-            <AnimatePresence mode="wait">
-              {route === 'A' ? (
-                <motion.div
-                  key="routeA"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                  style={{
-                    flex: 1,
-                    minHeight: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '0.68rem',
-                  }}
-                >
-                  <div className="surface-card" style={{ padding: '0.86rem 1.15rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <Castle size={17} color="var(--copper)" />
-                      <span className="mono-badge mono-badge--copper">09:45 – 11:15</span>
-                      <strong style={{ fontSize: '1.02rem' }}>Kasteel Gaillard (Les Andelys · 29 min)</strong>
-                    </div>
-                    <p style={{ fontSize: '0.93rem', color: 'var(--ink-muted)', marginTop: '0.3rem', lineHeight: 1.38 }}>
-                      Gratis buitenburcht van Richard Leeuwenhart en spectaculair uitzicht{' '}
-                      <strong style={{ color: 'var(--ink-dark)' }}>90 meter boven de Seine-bocht</strong>.
-                    </p>
-                  </div>
-
-                  <div className="surface-card" style={{ padding: '0.86rem 1.15rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <Utensils size={17} color="var(--terracotta)" />
-                      <span className="mono-badge mono-badge--terracotta">11:30 – 12:45</span>
-                      <strong style={{ fontSize: '1.02rem' }}>Afscheidslunch aan de Seine</strong>
-                    </div>
-                    <p style={{ fontSize: '0.93rem', color: 'var(--ink-muted)', marginTop: '0.3rem', lineHeight: 1.38 }}>
-                      Nog één keer genieten bij <strong>Lm La Brasserie (4,7★)</strong> of{' '}
-                      <strong>La Table Normande (4,6★)</strong>.
-                    </p>
-                  </div>
-
-                  <div
-                    className="surface-card"
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.28rem' }}>
+                  <span
                     style={{
-                      padding: '0.86rem 1.15rem',
-                      background: 'var(--bg-dark)',
-                      color: 'var(--ink-cream)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.72rem',
+                      color: '#7CDADA',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <Car size={17} color="#E25258" />
-                      <span className="mono-badge mono-badge--dark">12:45 – 20:00</span>
-                      <strong style={{ fontSize: '1.02rem' }}>Terugreis naar Hilversum</strong>
-                    </div>
-                    <p style={{ fontSize: '0.92rem', color: 'var(--ink-cream-soft)', marginTop: '0.28rem', lineHeight: 1.38 }}>
-                      545 km · ca. 6u 32m rijtijd in de rode Volvo V60 + korte stop onderweg.
-                    </p>
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="routeB"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                  className="surface-card"
-                  style={{
-                    flex: 1,
-                    minHeight: 0,
-                    padding: '1.35rem 1.45rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    border: '1px solid rgba(31, 122, 122, 0.35)',
-                  }}
-                >
-                  <div>
-                    <span className="mono-badge mono-badge--teal">ROUTE B · RELAXT VÓÓR HET AVONDETEN THUIS</span>
-                    <h3
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: '1.72rem',
-                        fontWeight: 700,
-                        marginTop: '0.7rem',
-                        color: 'var(--ink-dark)',
-                      }}
-                    >
-                      Direct terug &amp; om 17:00 weer in Hilversum
-                    </h3>
-                    <p style={{ fontSize: '1rem', color: 'var(--ink-muted)', marginTop: '0.55rem', lineHeight: 1.46 }}>
-                      Liever rustig uitpakken en op tijd thuis voor het avondeten? Dan slaan we de
-                      kasteelstop over en rijden we direct vanuit Connelles terug.
-                    </p>
-                  </div>
-
+                    <Utensils size={12} /> Lunchstop onderweg
+                  </span>
                   <div
                     style={{
-                      display: 'grid',
-                      gridTemplateColumns: '1fr 1fr',
-                      gap: '0.9rem',
-                      marginTop: '0.9rem',
+                      width: '100%',
+                      height: '3px',
+                      borderRadius: '999px',
+                      background: 'linear-gradient(90deg, var(--copper) 0%, #7CDADA 50%, #E25258 100%)',
+                    }}
+                  />
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--ink-cream-dim)' }}>
+                    ~6u 32m rijtijd · geen haast
+                  </span>
+                </div>
+
+                <div style={{ textAlign: 'right' }}>
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '1.25rem',
+                      fontWeight: 700,
+                      color: 'var(--copper-soft)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
                     }}
                   >
-                    <div
-                      style={{
-                        padding: '0.85rem 1rem',
-                        borderRadius: '0.75rem',
-                        background: 'var(--teal-tint)',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--teal)', fontFamily: 'var(--font-mono)', fontSize: '0.84rem', fontWeight: 700 }}>
-                        <Clock size={15} /> 09:30 VERTREK
-                      </div>
-                      <div style={{ fontSize: '0.92rem', color: 'var(--ink-dark)', marginTop: '0.28rem' }}>
-                        Direct vertrekken vanuit Connelles + lunchen langs de snelweg
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        padding: '0.85rem 1rem',
-                        borderRadius: '0.75rem',
-                        background: 'var(--bg-dark)',
-                        color: 'var(--ink-cream)',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--copper-soft)', fontFamily: 'var(--font-mono)', fontSize: '0.84rem', fontWeight: 700 }}>
-                        <Home size={15} /> ROND 17:00 THUIS
-                      </div>
-                      <div style={{ fontSize: '0.92rem', color: 'var(--ink-cream-soft)', marginTop: '0.28rem' }}>
-                        Ontspannen aankomen in Hilversum vóór het avondeten!
-                      </div>
-                    </div>
+                    <Home size={17} /> ~17:30
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--ink-cream-soft)' }}>Hilversum</div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>

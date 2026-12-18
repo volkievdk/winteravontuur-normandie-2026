@@ -33,7 +33,6 @@ export const Slide02Metrics: React.FC = () => {
   const days = useCountUp(4, 900, 150);
   const nights = useCountUp(3, 900, 260);
   const km = useCountUp(544, 1300, 220);
-  const swims = useCountUp(3, 950, 320);
 
   const metrics = [
     {
@@ -79,14 +78,14 @@ export const Slide02Metrics: React.FC = () => {
       tint: 'var(--teal-tint)',
       figure: (
         <>
-          <span>{swims}+</span>
-          <span style={{ fontSize: '1.65rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
-            {' '}plonzen
+          <span>Elke dag</span>
+          <span style={{ fontSize: '1.55rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+            {' '}zwemmen
           </span>
         </>
       ),
-      label: 'Zwemsessies in warm water',
-      detail: 'Eigen binnenzwembad & bubbelbad én groot zwemcomplex Caséo',
+      label: 'Onbeperkt op ons eigen complex',
+      detail: 'Verwarmd binnenzwembad & bubbelbad (elke dag 09:00–21:00)',
     },
     {
       id: 'cook',
@@ -102,7 +101,7 @@ export const Slide02Metrics: React.FC = () => {
         </>
       ),
       label: '100% culinair vakantiegevoel',
-      detail: 'Drie dagen lang ontbijten, lunchen en dineren buiten de deur',
+      detail: 'Vier dagen lang ontbijten, lunchen en dineren buiten de deur',
     },
   ];
 

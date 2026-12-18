@@ -98,13 +98,13 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
 
           <motion.p
             className="slide-subtitle slide-subtitle--light"
-            style={{ marginTop: '1.15rem', maxWidth: '40rem', fontSize: '1.22rem' }}
+            style={{ marginTop: '1.15rem', maxWidth: '43rem', fontSize: '1.2rem' }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.36, duration: 0.65 }}
           >
-            Vier dagen samen op pad · Zwemmen, tropische dieren, middeleeuws Rouen &amp; elke avond
-            uit eten.
+            Vier dagen samen op pad · Kasteelruïnes, tropische dieren, middeleeuws Rouen, elke dag
+            zwemmen op ons eigen resort &amp; elke avond uit eten.
           </motion.p>
 
           {/* Family Crew & Red Volvo V60 Strip */}

@@ -14,14 +14,14 @@ const TIMELINE = [
   {
     time: '16:00 – 16:30',
     title: 'Inchecken Club Wyndham Normandy',
-    desc: 'Let op het bord Club Wyndham of Karma (Big K), ~150 m voorbij Le Moulin de Connelles.',
+    desc: 'Rijd alleen de poort binnen met Club Wyndham of Karma (Big K), ~150 m voorbij Le Moulin de Connelles.',
     icon: KeyRound,
     accent: 'var(--copper)',
     tint: 'var(--copper-tint)',
   },
   {
     time: '16:30 – 18:00',
-    title: 'Zwemmen op het resort',
+    title: 'Zwemmen op ons eigen complex',
     desc: 'Direct de benen strekken in het verwarmde binnenzwembad & bubbelbad (open tot 21:00).',
     icon: Waves,
     accent: 'var(--teal)',
@@ -30,7 +30,7 @@ const TIMELINE = [
   {
     time: '18:30 – 20:15',
     title: 'Diner: Au Bureau (Val-de-Reuil · 17 min)',
-    desc: 'Gezellige brasserie-pub met burgers, fish & chips, pasta, flammekueche & kindermenu’s.',
+    desc: 'Zondag doorlopend open (11:30–23:00, 4,4★): burgers, fish & chips, flammekueche & kindermenu’s. Liever lopen? Le Moulin de Connelles (4,7★) op 150 m.',
     icon: Utensils,
     accent: 'var(--terracotta)',
     tint: 'var(--terracotta-tint)',

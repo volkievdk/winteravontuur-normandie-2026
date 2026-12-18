@@ -15,7 +15,7 @@ export const Slide03Resort: React.FC = () => {
       icon: Waves,
       color: 'var(--teal)',
       tint: 'var(--teal-tint)',
-      title: 'Verwarmd binnenzwembad & bubbelbad',
+      title: 'Ons eigen verwarmde binnenzwembad & bubbelbad',
       desc: 'Gratis op het resort, elke dag open van 09:00 tot 21:00.',
     },
     {

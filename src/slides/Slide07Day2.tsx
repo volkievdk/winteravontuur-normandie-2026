@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Palmtree, Waves, AlertCircle, Coffee, Utensils, Sparkles } from 'lucide-react';
+import { Castle, Palmtree, Utensils, Coffee, Waves, Sparkles } from 'lucide-react';
 
 export const Slide07Day2: React.FC = () => {
   return (
     <div className="slide slide--light">
-      <div className="slide-inner" style={{ paddingTop: '3.85rem', justifyContent: 'space-between' }}>
+      <div
+        className="slide-inner"
+        style={{ paddingTop: '3.75rem', paddingBottom: '2.75rem', justifyContent: 'space-between' }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -13,10 +16,10 @@ export const Slide07Day2: React.FC = () => {
         >
           <div className="eyebrow eyebrow--teal">
             <span className="eyebrow-rule" />
-            DAG 2 · MAANDAG 28 DECEMBER · ALLES BINNEN 25 MINUTEN
+            DAG 2 · MAANDAG 28 DECEMBER · KASTEEL BIJ DAGLICHT, JUNGLE IN DE MIDDAG
           </div>
-          <h2 className="slide-title slide-title--xl" style={{ marginTop: '0.45rem' }}>
-            Tropische Jungle &amp; <em>Groot Zwemfestijn</em>
+          <h2 className="slide-title slide-title--lg" style={{ marginTop: '0.4rem' }}>
+            Les Andelys, Kasteel Gaillard &amp; <em>Tropisch Biotropica</em>
           </h2>
         </motion.div>
 
@@ -25,13 +28,13 @@ export const Slide07Day2: React.FC = () => {
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
-            gap: '1.65rem',
-            marginTop: '1.3rem',
+            gap: '1.55rem',
+            marginTop: '1.1rem',
             flex: 1,
             minHeight: 0,
           }}
         >
-          {/* Card 1: Biotropica */}
+          {/* Card 1: Ochtend — Kasteel Gaillard & Les Andelys */}
           <motion.div
             className="surface-card"
             initial={{ opacity: 0, y: 20 }}
@@ -41,78 +44,95 @@ export const Slide07Day2: React.FC = () => {
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',
+              minHeight: 0,
             }}
           >
-            <div style={{ position: 'relative', height: '14.2rem', overflow: 'hidden' }}>
+            <div style={{ position: 'relative', height: '13.6rem', overflow: 'hidden', flexShrink: 0 }}>
               <img
-                src="./images/biotropica-jungle.jpg"
-                alt="Biotropica Animal Gardens verwarmde tropische kas met lori's en luiaard"
+                src="./images/chateau-gaillard.jpg"
+                alt="Kasteel Gaillard op de krijtrotsen hoog boven de Seine bij Les Andelys"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(180deg, rgba(15,30,46,0.12) 0%, rgba(15,30,46,0.72) 100%)',
+                  background: 'linear-gradient(180deg, rgba(15,30,46,0.14) 0%, rgba(15,30,46,0.78) 100%)',
                 }}
               />
               <div
                 style={{
                   position: 'absolute',
-                  top: '0.9rem',
-                  left: '1rem',
-                  right: '1rem',
+                  top: '0.85rem',
+                  left: '0.95rem',
+                  right: '0.95rem',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
                 }}
               >
-                <span className="mono-badge" style={{ background: '#1F7A7A', color: '#FFFDF9' }}>
-                  OCHTEND · 10:00 – 13:00
+                <span className="mono-badge" style={{ background: '#C98A3E', color: '#FFFDF9' }}>
+                  OCHTEND · 10:00 – 13:15
                 </span>
-                <span className="mono-badge mono-badge--dark">Val-de-Reuil · 23 min</span>
+                <span className="mono-badge mono-badge--dark">29 min rijden</span>
               </div>
               <div
                 style={{
                   position: 'absolute',
-                  bottom: '0.9rem',
-                  left: '1.15rem',
-                  right: '1.15rem',
+                  bottom: '0.85rem',
+                  left: '1.1rem',
+                  right: '1.1rem',
                   color: '#FFFDF9',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.55rem',
                 }}
               >
-                <Palmtree size={21} color="#DFAD6B" />
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.52rem', fontWeight: 700 }}>
-                  Biotropica Animal Gardens
+                <Castle size={21} color="#DFAD6B" />
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.48rem', fontWeight: 700 }}>
+                  Kasteel Gaillard &amp; Les Andelys
                 </span>
               </div>
             </div>
 
             <div
               style={{
-                padding: '1.15rem 1.35rem',
+                padding: '1rem 1.25rem',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '0.68rem',
+                gap: '0.6rem',
                 flex: 1,
                 justifyContent: 'center',
               }}
             >
-              <div style={{ fontSize: '1.03rem', lineHeight: 1.44, color: 'var(--ink-dark)' }}>
-                <strong>Enorme verwarmde tropische kas</strong> midden in de winter: krokodillen,
-                luiaards, piranha’s, aapjes en kleurrijke lori’s voeren.
+              <div style={{ fontSize: '0.98rem', lineHeight: 1.42, color: 'var(--ink-dark)' }}>
+                Klim naar de indrukwekkende 12e-eeuwse kasteelruïne{' '}
+                <strong>90 meter boven de Seine-bocht</strong> (buitenburcht &amp; uitzichtpunt gratis;
+                prachtig in het ochtendlicht).
               </div>
-              <div style={{ fontSize: '1.01rem', lineHeight: 1.42, color: 'var(--ink-muted)' }}>
-                <strong>Buitenpark:</strong> pinguïns, wallaby’s en rode panda’s op een compacte,
-                overzichtelijke route.
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '0.55rem',
+                  padding: '0.56rem 0.8rem',
+                  borderRadius: '0.58rem',
+                  background: 'var(--copper-tint)',
+                  color: '#7A4C15',
+                  fontSize: '0.92rem',
+                  lineHeight: 1.36,
+                }}
+              >
+                <Utensils size={16} style={{ flexShrink: 0, marginTop: '0.14rem' }} />
+                <span>
+                  <strong>12:00 – 13:15 Lunch: Lm La Brasserie</strong> (4,7★, ma 08:00–16:00) in het
+                  gezellige centrum van Les Andelys.
+                </span>
               </div>
             </div>
           </motion.div>
 
-          {/* Card 2: Caséo */}
+          {/* Card 2: Middag — Biotropica Animal Gardens */}
           <motion.div
             className="surface-card"
             initial={{ opacity: 0, y: 20 }}
@@ -122,114 +142,115 @@ export const Slide07Day2: React.FC = () => {
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',
+              minHeight: 0,
             }}
           >
-            <div style={{ position: 'relative', height: '14.2rem', overflow: 'hidden' }}>
+            <div style={{ position: 'relative', height: '13.6rem', overflow: 'hidden', flexShrink: 0 }}>
               <img
-                src="./images/caseo-aquatic.jpg"
-                alt="Complexe aquatique Caséo overdekt recreatiezwembad in Louviers"
+                src="./images/biotropica-jungle.jpg"
+                alt="Biotropica Animal Gardens verwarmde tropische kas met lori's en luiaard"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(180deg, rgba(15,30,46,0.12) 0%, rgba(15,30,46,0.72) 100%)',
+                  background: 'linear-gradient(180deg, rgba(15,30,46,0.14) 0%, rgba(15,30,46,0.78) 100%)',
                 }}
               />
               <div
                 style={{
                   position: 'absolute',
-                  top: '0.9rem',
-                  left: '1rem',
-                  right: '1rem',
+                  top: '0.85rem',
+                  left: '0.95rem',
+                  right: '0.95rem',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
                 }}
               >
-                <span className="mono-badge" style={{ background: '#C98A3E', color: '#FFFDF9' }}>
-                  MIDDAG · 14:30 – 17:00
+                <span className="mono-badge" style={{ background: '#1F7A7A', color: '#FFFDF9' }}>
+                  MIDDAG · 14:00 – 16:45
                 </span>
-                <span className="mono-badge mono-badge--dark">Louviers · 20 min</span>
+                <span className="mono-badge mono-badge--dark">45 min vanaf Les Andelys</span>
               </div>
               <div
                 style={{
                   position: 'absolute',
-                  bottom: '0.9rem',
-                  left: '1.15rem',
-                  right: '1.15rem',
+                  bottom: '0.85rem',
+                  left: '1.1rem',
+                  right: '1.1rem',
                   color: '#FFFDF9',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.55rem',
                 }}
               >
-                <Waves size={21} color="#7CDADA" />
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.52rem', fontWeight: 700 }}>
-                  Complexe aquatique Caséo
+                <Palmtree size={21} color="#7CDADA" />
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.48rem', fontWeight: 700 }}>
+                  Biotropica Animal Gardens
                 </span>
               </div>
             </div>
 
             <div
               style={{
-                padding: '1.15rem 1.35rem',
+                padding: '1rem 1.25rem',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '0.72rem',
+                gap: '0.6rem',
                 flex: 1,
                 justifyContent: 'center',
               }}
             >
-              <div style={{ fontSize: '1.03rem', lineHeight: 1.44, color: 'var(--ink-dark)' }}>
-                Groot recreatiebad (<em>bassin ludique</em>) + 25-meterbad, speciaal in de
-                kerstvakantie open van <strong>09:30 tot 20:00</strong>.
+              <div style={{ fontSize: '0.98rem', lineHeight: 1.42, color: 'var(--ink-dark)' }}>
+                Zodra het buiten frisser en schemerig wordt stappen we de{' '}
+                <strong>verwarmde tropische kas</strong> binnen: krokodillen, luiaards, piranha’s,
+                aapjes en kleurrijke lori’s.
               </div>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'flex-start',
-                  gap: '0.6rem',
-                  padding: '0.62rem 0.85rem',
-                  borderRadius: '0.6rem',
-                  background: 'var(--terracotta-tint)',
-                  color: '#7E3520',
-                  fontSize: '0.95rem',
-                  fontWeight: 600,
+                  gap: '0.55rem',
+                  padding: '0.56rem 0.8rem',
+                  borderRadius: '0.58rem',
+                  background: 'var(--teal-tint)',
+                  color: '#145858',
+                  fontSize: '0.92rem',
                   lineHeight: 1.36,
                 }}
               >
-                <AlertCircle size={18} style={{ flexShrink: 0, marginTop: '0.12rem' }} />
+                <Sparkles size={16} style={{ flexShrink: 0, marginTop: '0.14rem' }} />
                 <span>
-                  Belangrijke Franse regel: strakke zwembroek (slip of strakke boxer) verplicht voor
-                  mannen en jongens!
+                  <strong>Buitenpark:</strong> pinguïns en rode panda’s · Val-de-Reuil · open tot{' '}
+                  <strong>17:30</strong>.
                 </span>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Compact Dining & Schedule Bar */}
+        {/* Compact Bottom Evening, Swim & Dining Bar */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
+          transition={{ delay: 0.34, duration: 0.5 }}
           style={{
-            marginTop: '1.2rem',
-            padding: '0.88rem 1.35rem',
+            marginTop: '1.05rem',
+            padding: '0.82rem 1.25rem',
             borderRadius: '0.85rem',
             background: 'var(--bg-dark)',
             color: 'var(--ink-cream)',
             display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '1.25rem',
+            gridTemplateColumns: '0.95fr 1fr 1.2fr',
+            gap: '1.1rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <Coffee size={18} color="var(--copper-soft)" style={{ flexShrink: 0 }} />
-            <div style={{ fontSize: '0.9rem', lineHeight: 1.35 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--copper-soft)', fontWeight: 600 }}>
+            <div style={{ fontSize: '0.86rem', lineHeight: 1.32 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--copper-soft)', fontWeight: 700 }}>
                 08:30 ONTBIJT
               </span>
               <div style={{ color: 'var(--ink-cream-soft)' }}>
@@ -242,18 +263,18 @@ export const Slide07Day2: React.FC = () => {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.7rem',
+              gap: '0.65rem',
               borderLeft: '1px solid rgba(250,247,242,0.16)',
-              paddingLeft: '1.1rem',
+              paddingLeft: '1rem',
             }}
           >
-            <Utensils size={18} color="#7CDADA" style={{ flexShrink: 0 }} />
-            <div style={{ fontSize: '0.9rem', lineHeight: 1.35 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', color: '#7CDADA', fontWeight: 600 }}>
-                13:15 LUNCH
+            <Waves size={18} color="#7CDADA" style={{ flexShrink: 0 }} />
+            <div style={{ fontSize: '0.86rem', lineHeight: 1.32 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', color: '#7CDADA', fontWeight: 700 }}>
+                17:15 – 18:30 ZWEMMEN
               </span>
               <div style={{ color: 'var(--ink-cream-soft)' }}>
-                <strong style={{ color: '#FFFDF9' }}>The Factory Sports Café</strong> · burgers, croques &amp; salades
+                Plonzen &amp; bubbelbad op ons <strong style={{ color: '#FFFDF9' }}>eigen complex</strong> (23 min terug)
               </div>
             </div>
           </div>
@@ -262,18 +283,19 @@ export const Slide07Day2: React.FC = () => {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.7rem',
+              gap: '0.65rem',
               borderLeft: '1px solid rgba(250,247,242,0.16)',
-              paddingLeft: '1.1rem',
+              paddingLeft: '1rem',
             }}
           >
-            <Sparkles size={18} color="var(--copper-soft)" style={{ flexShrink: 0 }} />
-            <div style={{ fontSize: '0.9rem', lineHeight: 1.35 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--copper-soft)', fontWeight: 600 }}>
-                18:30 DINER
+            <Utensils size={18} color="var(--copper-soft)" style={{ flexShrink: 0 }} />
+            <div style={{ fontSize: '0.86rem', lineHeight: 1.32 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--copper-soft)', fontWeight: 700 }}>
+                19:00 DINER
               </span>
               <div style={{ color: 'var(--ink-cream-soft)' }}>
-                <strong style={{ color: '#FFFDF9' }}>55 Signature (4,9★)</strong> of pizza bij <em>PIZZA FACTORY</em>
+                <strong style={{ color: '#FFFDF9' }}>Le Comptoir du Malt</strong> (4,3★, 18 min) of{' '}
+                <em>Le Moulin de Connelles</em> (150 m)
               </div>
             </div>
           </div>
