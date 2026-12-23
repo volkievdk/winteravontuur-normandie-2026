@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ImageSourceBadge } from '../components/ImageSourceBadge';
 
 interface Slide05Props {
   onJumpToSlide: (index: number) => void;
@@ -10,49 +11,57 @@ const DAYS = [
   {
     slideIndex: 5, // Slide 6
     day: 'DAG 1 · ZO 27 DEC',
-    title: 'Roadtrip & Plons',
+    title: 'Roadtrip & Haardvuur',
     accent: '#C98A3E',
-    image: './images/volvo-v60-roadtrip.jpg',
+    image: './images/normandy-roadtrip.jpg',
+    imageSource: 'ai' as const,
+    confirmedBadge: 'Auberge Les Canisses',
     items: [
-      'Rit Hilversum → Connelles (+ evt. laatste dag kerstmarkt Rouen)',
+      'Rit naar Connelles (+ evt. laatste dag kerstmarkt Rouen / gratis Musée des Beaux-Arts)',
       'Eerste duik op ons eigen complex',
-      'Diner: Au Bureau (Val-de-Reuil) of Le Moulin de Connelles',
+      'Diner: Auberge Les Canisses',
     ],
   },
   {
     slideIndex: 6, // Slide 7
     day: 'DAG 2 · MA 28 DEC',
-    title: 'Kasteel & Jungle',
+    title: 'Kasteel, Jungle & Burgers',
     accent: '#1F7A7A',
     image: './images/chateau-gaillard.jpg',
+    imageSource: 'ai' as const,
+    confirmedBadge: 'BIG BEEF ROUEN',
     items: [
-      'Ochtend: Kasteel Gaillard & lunch in Les Andelys',
-      'Middag: Tropische kas Biotropica (Val-de-Reuil)',
-      'Eigen zwembad & diner bij Le Comptoir du Malt',
+      'Ochtend: Kasteel Gaillard & broodjes bij Le Fournil du Bord de Seine',
+      'Middag: Tropische kas Biotropica & eigen zwembad',
+      'Diner: BIG BEEF ROUEN',
     ],
   },
   {
     slideIndex: 7, // Slide 8
     day: 'DAG 3 · DI 29 DEC',
-    title: 'Middeleeuws Rouen',
+    title: 'Knus Rouen & Monet',
     accent: '#B85D43',
     image: './images/rouen-medieval.jpg',
+    imageSource: 'ai' as const,
+    confirmedBadge: 'Le Boom Boom',
     items: [
-      'Historial Jeanne d’Arc, Kathedraal & Gros-Horloge',
-      'Opwarmen in ons eigen zwembad & bubbelbad',
-      'Afsluitingsdiner: Crêpes in Rouen, Le Moulin de Connelles of Le Sabaidee',
+      'Artefact, Kathedraal & Monets 30 schilderijen (+ opt. Historial)',
+      'Lunch: Le Boom Boom · Gros-Horloge, vakwerkplein & Dame Cakes',
+      'Avondduik op ons eigen complex',
     ],
   },
   {
-    slideIndex: 8, // Slide 9
+    slideIndex: 9, // Slide 10 (after Slide 9 Monet)
     day: 'DAG 4 · WO 30 DEC',
     title: 'Relaxt Naar Huis',
     accent: '#0F1E2E',
-    image: './images/resort-pool-manor.jpg',
+    image: './images/connelles/zwembad.jpg',
+    imageSource: 'real-photo' as const,
+    confirmedBadge: null,
     items: [
-      'Optioneel korte ochtendduik (09:00) & uitchecken (10:00)',
-      'Relaxte terugreis met lunchstop onderweg',
-      'Ruim vóór het avondeten weer thuis in Hilversum (~17:30)',
+      'Laatste ontbijt & optionele ochtendduik (09:00)',
+      'Uitchecken om 10:00 zonder haast',
+      'Relaxte terugreis naar Hilversum (~17:30 thuis)',
     ],
   },
 ];
@@ -60,7 +69,10 @@ const DAYS = [
 export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
   return (
     <div className="slide slide--light">
-      <div className="slide-inner" style={{ paddingTop: '3.85rem', paddingBottom: '2.8rem', justifyContent: 'space-between' }}>
+      <div
+        className="slide-inner"
+        style={{ paddingTop: '3.75rem', paddingBottom: '2.7rem', justifyContent: 'space-between' }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -72,14 +84,14 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
               <span className="eyebrow-rule" />
               OVERZICHT VAN ALLE 4 DAGEN
             </div>
-            <h2 className="slide-title slide-title--xl" style={{ marginTop: '0.45rem' }}>
+            <h2 className="slide-title slide-title--xl" style={{ marginTop: '0.4rem' }}>
               Het grote <em>4-dagenplan</em>
             </h2>
           </div>
           <span
             style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.82rem',
+              fontSize: '0.8rem',
               color: 'var(--ink-muted)',
             }}
           >
@@ -92,8 +104,8 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: '1.25rem',
-            marginTop: '1.35rem',
+            gap: '1.2rem',
+            marginTop: '1.25rem',
             flex: 1,
             minHeight: 0,
           }}
@@ -104,7 +116,7 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
               type="button"
               onClick={() => onJumpToSlide(d.slideIndex)}
               className="surface-card"
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ y: -5 }}
               transition={{ delay: 0.1 + idx * 0.08, duration: 0.5 }}
@@ -119,7 +131,7 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
               }}
             >
               {/* Photo Header */}
-              <div style={{ position: 'relative', height: '10.2rem', width: '100%', overflow: 'hidden', flexShrink: 0 }}>
+              <div style={{ position: 'relative', height: '9.6rem', width: '100%', overflow: 'hidden', flexShrink: 0 }}>
                 <img
                   src={d.image}
                   alt={d.title}
@@ -135,13 +147,13 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
                 <span
                   style={{
                     position: 'absolute',
-                    top: '0.8rem',
-                    left: '0.85rem',
+                    top: '0.72rem',
+                    left: '0.75rem',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
+                    fontSize: '0.7rem',
                     fontWeight: 700,
                     letterSpacing: '0.09em',
-                    padding: '0.28rem 0.62rem',
+                    padding: '0.26rem 0.58rem',
                     borderRadius: '0.35rem',
                     background: d.accent,
                     color: '#FFFDF9',
@@ -149,12 +161,19 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
                 >
                   {d.day}
                 </span>
+
+                <ImageSourceBadge
+                  variant={d.imageSource}
+                  label={d.imageSource === 'real-photo' ? 'Echte foto' : 'AI'}
+                  compact
+                  position="bottom-right"
+                />
               </div>
 
               {/* Card Body */}
               <div
                 style={{
-                  padding: '1.1rem 1.2rem 1.15rem',
+                  padding: '1rem 1.12rem 1.05rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -165,22 +184,43 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
                   <h3
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontSize: '1.44rem',
+                      fontSize: '1.38rem',
                       fontWeight: 700,
                       color: 'var(--ink-dark)',
-                      lineHeight: 1.15,
+                      lineHeight: 1.14,
                     }}
                   >
                     {d.title}
                   </h3>
 
+                  {d.confirmedBadge && (
+                    <div
+                      style={{
+                        marginTop: '0.52rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        padding: '0.2rem 0.52rem',
+                        borderRadius: '999px',
+                        background: 'rgba(26, 127, 86, 0.13)',
+                        color: '#146243',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.67rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      <CheckCircle2 size={12} />
+                      Bevestigd: {d.confirmedBadge}
+                    </div>
+                  )}
+
                   <ul
                     style={{
                       listStyle: 'none',
-                      marginTop: '0.88rem',
+                      marginTop: '0.72rem',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '0.68rem',
+                      gap: '0.58rem',
                     }}
                   >
                     {d.items.map((item) => (
@@ -189,20 +229,20 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
                         style={{
                           display: 'flex',
                           alignItems: 'flex-start',
-                          gap: '0.52rem',
-                          fontSize: '0.94rem',
-                          lineHeight: 1.36,
+                          gap: '0.48rem',
+                          fontSize: '0.9rem',
+                          lineHeight: 1.34,
                           color: 'var(--ink-muted)',
                         }}
                       >
                         <span
                           style={{
-                            width: '0.4rem',
-                            height: '0.4rem',
+                            width: '0.38rem',
+                            height: '0.38rem',
                             borderRadius: '999px',
                             background: d.accent,
                             flexShrink: 0,
-                            marginTop: '0.42rem',
+                            marginTop: '0.4rem',
                           }}
                         />
                         <span>{item}</span>
@@ -213,20 +253,20 @@ export const Slide05Roadmap: React.FC<Slide05Props> = ({ onJumpToSlide }) => {
 
                 <div
                   style={{
-                    marginTop: '0.85rem',
-                    paddingTop: '0.7rem',
+                    marginTop: '0.75rem',
+                    paddingTop: '0.62rem',
                     borderTop: '1px solid var(--line-light)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.76rem',
+                    fontSize: '0.74rem',
                     fontWeight: 600,
                     color: d.accent,
                   }}
                 >
                   <span>BEKIJK DAGPLAN</span>
-                  <ArrowUpRight size={16} />
+                  <ArrowUpRight size={15} />
                 </div>
               </div>
             </motion.button>

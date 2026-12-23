@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw, LayoutGrid, Car } from 'lucide-react';
+import { RotateCcw, LayoutGrid } from 'lucide-react';
 import { FAMILY_MEMBERS } from '../data/presentationData';
+import { ImageSourceBadge } from '../components/ImageSourceBadge';
 
 interface Slide12Props {
   onRestart: () => void;
@@ -27,10 +28,10 @@ const STARS = [
 export const Slide12Closing: React.FC<Slide12Props> = ({ onRestart, onOpenOverview }) => {
   return (
     <div className="slide slide--dark">
-      {/* Full-bleed Seine winter night background */}
+      {/* Full-bleed AI Seine winter night background */}
       <motion.img
         src="./images/outro-seine-night.jpg"
-        alt="Stille winternacht langs de bocht van de Seine in Normandië"
+        alt="Sfeerimpressie van een stille winternacht langs de bocht van de Seine in Normandië"
         initial={{ scale: 1.07, opacity: 0.7 }}
         animate={{ scale: 1.0, opacity: 1 }}
         transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
@@ -54,6 +55,9 @@ export const Slide12Closing: React.FC<Slide12Props> = ({ onRestart, onOpenOvervi
             'radial-gradient(ellipse 75% 65% at 50% 48%, rgba(15, 30, 46, 0.56) 0%, rgba(9, 19, 30, 0.86) 100%)',
         }}
       />
+
+      {/* Transparent AI-generated background badge */}
+      <ImageSourceBadge variant="ai" offset={{ bottom: '2.1rem', right: '4rem' }} />
 
       {/* Subtle twinkling winter stars & warm holiday lights */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none' }}>
@@ -143,17 +147,12 @@ export const Slide12Closing: React.FC<Slide12Props> = ({ onRestart, onOpenOvervi
             alignItems: 'center',
             gap: '0.65rem',
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.84rem',
+            fontSize: '0.86rem',
             color: 'var(--ink-cream-dim)',
-            letterSpacing: '0.08em',
+            letterSpacing: '0.1em',
           }}
         >
-          <span>{FAMILY_MEMBERS.join(' · ')}</span>
-          <span>·</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#F6C7C9' }}>
-            <Car size={15} color="#E25258" />
-            Rode Volvo V60
-          </span>
+          <span>{FAMILY_MEMBERS.join('  ·  ')}</span>
         </motion.div>
 
         {/* Interactive Actions */}

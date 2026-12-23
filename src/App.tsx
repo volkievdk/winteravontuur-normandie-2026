@@ -21,6 +21,7 @@ import { Slide05Roadmap } from './slides/Slide05Roadmap';
 import { Slide06Day1 } from './slides/Slide06Day1';
 import { Slide07Day2 } from './slides/Slide07Day2';
 import { Slide08Day3 } from './slides/Slide08Day3';
+import { Slide09Monet } from './slides/Slide09Monet';
 import { Slide09Day4 } from './slides/Slide09Day4';
 import { Slide10Dining } from './slides/Slide10Dining';
 import { Slide11Checklist } from './slides/Slide11Checklist';
@@ -279,12 +280,14 @@ export function App() {
       case 7:
         return <Slide08Day3 />;
       case 8:
-        return <Slide09Day4 />;
+        return <Slide09Monet />;
       case 9:
-        return <Slide10Dining />;
+        return <Slide09Day4 />;
       case 10:
-        return <Slide11Checklist />;
+        return <Slide10Dining />;
       case 11:
+        return <Slide11Checklist />;
+      case 12:
         return (
           <Slide12Closing
             onRestart={() => goToSlide(0)}

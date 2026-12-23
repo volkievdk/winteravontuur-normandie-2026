@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, ArrowRight, Sparkles, Car } from 'lucide-react';
+import { Volume2, ArrowRight, Sparkles } from 'lucide-react';
 import { DEPARTURE_ISO, FAMILY_MEMBERS } from '../data/presentationData';
+import { ImageSourceBadge } from '../components/ImageSourceBadge';
 
 interface Slide01Props {
   onStartWithMusic: () => void;
@@ -41,11 +42,11 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
 
   return (
     <div className="slide slide--dark">
-      {/* Full-bleed Normandy Manor + Red Volvo V60 background with subtle Ken Burns */}
+      {/* Full-bleed AI atmospheric Normandy manor background */}
       <motion.img
         src="./images/hero-manoir-seine.jpg"
-        alt="Verlicht Normandisch landhuis aan de Seine met de rode Volvo V60 op de oprijlaan"
-        initial={{ scale: 1.08, opacity: 0.75 }}
+        alt="Sfeerimpressie van een verlicht Normandisch landhuis aan de Seine in december"
+        initial={{ scale: 1.07, opacity: 0.75 }}
         animate={{ scale: 1.0, opacity: 1 }}
         transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
         style={{
@@ -54,25 +55,28 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          objectPosition: 'center 56%',
+          objectPosition: 'center 52%',
           zIndex: 0,
         }}
       />
 
-      {/* Cinematic readability gradient leaving the manor & red Volvo V60 glowing on the right */}
+      {/* Readability gradient */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           zIndex: 1,
           background:
-            'linear-gradient(102deg, rgba(9, 19, 30, 0.90) 0%, rgba(15, 30, 46, 0.72) 48%, rgba(15, 30, 46, 0.28) 78%, rgba(9, 19, 30, 0.45) 100%), linear-gradient(180deg, rgba(9, 19, 30, 0.55) 0%, transparent 28%, rgba(9, 19, 30, 0.72) 100%)',
+            'linear-gradient(102deg, rgba(9, 19, 30, 0.90) 0%, rgba(15, 30, 46, 0.72) 48%, rgba(15, 30, 46, 0.28) 78%, rgba(9, 19, 30, 0.45) 100%), linear-gradient(180deg, rgba(9, 19, 30, 0.55) 0%, transparent 28%, rgba(9, 19, 30, 0.74) 100%)',
         }}
       />
 
+      {/* Transparent AI-generated background badge */}
+      <ImageSourceBadge variant="ai" offset={{ bottom: '1.85rem', right: '4rem' }} />
+
       <div
         className="slide-inner"
-        style={{ justifyContent: 'space-between', paddingTop: '4.4rem', paddingBottom: '2.7rem' }}
+        style={{ justifyContent: 'space-between', paddingTop: '4.3rem', paddingBottom: '3.85rem' }}
       >
         {/* Top/Center Editorial Hero Copy */}
         <div style={{ maxWidth: '47rem' }}>
@@ -88,7 +92,7 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
 
           <motion.h1
             className="slide-title slide-title--hero"
-            style={{ marginTop: '1.05rem' }}
+            style={{ marginTop: '1rem' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.24, duration: 0.7 }}
@@ -98,7 +102,7 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
 
           <motion.p
             className="slide-subtitle slide-subtitle--light"
-            style={{ marginTop: '1.15rem', maxWidth: '43rem', fontSize: '1.2rem' }}
+            style={{ marginTop: '1.1rem', maxWidth: '43rem', fontSize: '1.2rem' }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.36, duration: 0.65 }}
@@ -107,20 +111,19 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
             zwemmen op ons eigen resort &amp; elke avond uit eten.
           </motion.p>
 
-          {/* Family Crew & Red Volvo V60 Strip */}
+          {/* Family Crew Strip */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.48, duration: 0.6 }}
             style={{
-              marginTop: '1.75rem',
+              marginTop: '1.65rem',
               display: 'inline-flex',
               alignItems: 'center',
-              flexWrap: 'wrap',
               gap: '0.65rem',
-              padding: '0.62rem 1.15rem',
+              padding: '0.62rem 1.25rem',
               borderRadius: '999px',
-              background: 'rgba(15, 30, 46, 0.56)',
+              background: 'rgba(15, 30, 46, 0.58)',
               border: '1px solid rgba(250, 247, 242, 0.22)',
               backdropFilter: 'blur(12px)',
             }}
@@ -128,35 +131,13 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
             <span
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: '0.98rem',
+                fontSize: '1rem',
                 fontWeight: 600,
                 color: 'var(--ink-cream)',
-                letterSpacing: '0.02em',
+                letterSpacing: '0.03em',
               }}
             >
               {FAMILY_MEMBERS.join('  ·  ')}
-            </span>
-            <span
-              style={{
-                width: '1px',
-                height: '1rem',
-                background: 'rgba(250, 247, 242, 0.25)',
-                margin: '0 0.2rem',
-              }}
-            />
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.78rem',
-                color: '#F6C7C9',
-                fontWeight: 600,
-              }}
-            >
-              <Car size={15} color="#E25258" />
-              Rode Volvo V60
             </span>
           </motion.div>
         </div>
@@ -177,10 +158,10 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
           <div
             className="surface-glass"
             style={{
-              padding: '1.15rem 1.65rem',
+              padding: '1.1rem 1.6rem',
               display: 'flex',
               alignItems: 'center',
-              gap: '1.75rem',
+              gap: '1.65rem',
             }}
           >
             <div>
@@ -210,7 +191,7 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.72rem' }}>
               {[
                 { label: 'Dagen', value: pad(timeLeft.days) },
                 { label: 'Uren', value: pad(timeLeft.hours) },
@@ -218,11 +199,11 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
                 { label: 'Seconden', value: pad(timeLeft.seconds) },
               ].map((unit, idx) => (
                 <React.Fragment key={unit.label}>
-                  <div style={{ textAlign: 'center', minWidth: '3.65rem' }}>
+                  <div style={{ textAlign: 'center', minWidth: '3.6rem' }}>
                     <div
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '1.95rem',
+                        fontSize: '1.9rem',
                         fontWeight: 700,
                         lineHeight: 1.05,
                         color: 'var(--ink-cream)',
@@ -238,7 +219,7 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
                         letterSpacing: '0.12em',
                         textTransform: 'uppercase',
                         color: 'var(--ink-cream-dim)',
-                        marginTop: '0.22rem',
+                        marginTop: '0.2rem',
                       }}
                     >
                       {unit.label}
@@ -251,7 +232,7 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
                         fontSize: '1.45rem',
                         color: 'var(--copper-soft)',
                         opacity: 0.7,
-                        marginBottom: '0.9rem',
+                        marginBottom: '0.85rem',
                       }}
                     >
                       :
@@ -267,7 +248,7 @@ export const Slide01Opening: React.FC<Slide01Props> = ({ onStartWithMusic, isMus
             type="button"
             className="btn-editorial btn-editorial--copper"
             onClick={onStartWithMusic}
-            style={{ padding: '0.92rem 1.65rem', fontSize: '1.02rem' }}
+            style={{ padding: '0.9rem 1.6rem', fontSize: '1.02rem' }}
           >
             <Volume2 size={18} />
             {isMusicPlaying ? 'Naar het overzicht' : 'Start met Franse muziek'}

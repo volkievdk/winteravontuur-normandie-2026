@@ -1,46 +1,48 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Car, Footprints, Waves, Utensils } from 'lucide-react';
+import { Coffee, Footprints, Waves, CakeSlice, CheckCircle2 } from 'lucide-react';
+import { ImageSourceBadge } from '../components/ImageSourceBadge';
 
 const STOPS = [
   {
     num: '1',
-    time: '10:15 – 11:45',
-    title: "Historial Jeanne d'Arc",
-    desc: 'Geen stoffig museum, maar 5 verdiepingen vol hologrammen, filmprojecties en meeslepende verhalen over Jeanne d’Arc (open 10:00–19:00).',
+    time: '10:45 – 11:50',
+    title: 'Kathedraal & Monet-uitkijkpunt',
+    desc: 'Gratis (09:00–12:00 & 14:00–18:00; na de 10:00-mis rustig). Hoogste kerktoren van Frankrijk + Monet-lichtcheck (zie volgende slide!). Optie: kassa Historial Jeanne d’Arc (vrije inloop).',
     accent: '#C98A3E',
+    confirmed: false,
   },
   {
     num: '2',
-    time: '12:00 – 13:30',
-    title: 'Lunch bij Les Fils à Maman',
-    desc: 'Beroemd om huisgemaakte cordon bleu, burgers, krokante kroketjes & grote desserts (alternatief: Crêperie Rouennaise, 4,7★).',
+    time: '12:00 – 13:45',
+    title: 'Lunch: Le Boom Boom',
+    desc: 'Warme, knusse bistro in het hart van Rouen met top bistro-gerechten en een heerlijk kindermenu.',
     accent: '#B85D43',
+    confirmed: true,
   },
   {
     num: '3',
-    time: '13:45 – 15:45',
-    title: 'Wandelronde Oud Rouen',
-    desc: 'Cathédrale Notre-Dame (hoogste kerktoren) → Gros-Horloge (klim langs het raderwerk, open 14:00–17:00!) → Place du Vieux Marché (vakwerkhuizen & warme wafel).',
+    time: '14:00 – 16:00',
+    title: 'Vlakke wandelronde (1,5 km)',
+    desc: 'Gros-Horloge (klim langs het enorme middeleeuwse raderwerk omhoog, open 14:00–17:00) → Place du Vieux Marché met de beroemde scheve vakwerkhuizen.',
     accent: '#1F7A7A',
+    confirmed: false,
   },
 ];
 
 export const Slide08Day3: React.FC = () => {
-  const [eveningOption, setEveningOption] = useState<'A' | 'B'>('A');
-
   return (
     <div className="slide slide--light">
       <div
         className="slide-inner"
-        style={{ paddingTop: '3.7rem', paddingBottom: '2.7rem', justifyContent: 'space-between' }}
+        style={{ paddingTop: '3.65rem', paddingBottom: '2.65rem', justifyContent: 'space-between' }}
       >
         {/* Top Split: Header + Rouen Hero Photo */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.08fr 1fr',
-            gap: '1.7rem',
+            gridTemplateColumns: '1.12fr 1fr',
+            gap: '1.65rem',
             alignItems: 'center',
           }}
         >
@@ -51,29 +53,27 @@ export const Slide08Day3: React.FC = () => {
           >
             <div className="eyebrow eyebrow--terracotta">
               <span className="eyebrow-rule" />
-              DAG 3 · DINSDAG 29 DECEMBER · HOOGTEPUNT VAN DE TRIP
+              DAG 3 · DINSDAG 29 DECEMBER · KNUS &amp; HISTORISCH ROUEN
             </div>
-            <h2 className="slide-title slide-title--lg" style={{ marginTop: '0.4rem' }}>
-              Middeleeuws Rouen &amp; <em>Avondduik</em>
+            <h2 className="slide-title slide-title--lg" style={{ marginTop: '0.38rem' }}>
+              Kathedraal, Le Boom Boom &amp; <em>Oud Rouen</em>
             </h2>
 
             <div
               className="surface-card--warm"
               style={{
-                marginTop: '0.85rem',
-                padding: '0.78rem 1.05rem',
+                marginTop: '0.8rem',
+                padding: '0.76rem 1.05rem',
                 display: 'flex',
                 alignItems: 'flex-start',
-                gap: '0.7rem',
+                gap: '0.68rem',
               }}
             >
-              <Car size={18} color="var(--volvo-red)" style={{ flexShrink: 0, marginTop: '0.14rem' }} />
-              <div style={{ fontSize: '0.92rem', lineHeight: 1.4, color: 'var(--ink-dark)' }}>
-                <strong>09:00 vertrek (50 min):</strong> Parkeren midden in het centrum bij{' '}
-                <em>Parking de la Cathédrale en sous-sol</em>.{' '}
-                <span style={{ color: 'var(--ink-muted)' }}>
-                  (Optie: ontbijten/brunchen bij <strong>Café crème</strong>, 4,8★, vanaf 08:00)
-                </span>
+              <Coffee size={18} color="var(--copper)" style={{ flexShrink: 0, marginTop: '0.14rem' }} />
+              <div style={{ fontSize: '0.9rem', lineHeight: 1.4, color: 'var(--ink-dark)' }}>
+                <strong>08:45 vertrek (50 min):</strong> Parkeren in <em>Parking de la Cathédrale en sous-sol</em>.
+                Starten om <strong>09:40</strong> met topkoffie, smoothies &amp; vers gebak bij{' '}
+                <strong>Artefact</strong> <span style={{ color: 'var(--ink-muted)' }}>(Le Fooding-favoriet, 2 min lopen)</span>.
               </div>
             </div>
           </motion.div>
@@ -83,11 +83,11 @@ export const Slide08Day3: React.FC = () => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            style={{ height: '12.6rem' }}
+            style={{ height: '12.1rem' }}
           >
             <img
               src="./images/rouen-medieval.jpg"
-              alt="Middeleeuws Rouen met vakwerkhuizen, kerstlichtjes, Gros-Horloge en kathedraal"
+              alt="Sfeerimpressie van middeleeuws Rouen met vakwerkhuizen, Gros-Horloge en kathedraal"
             />
             <div
               style={{
@@ -96,10 +96,11 @@ export const Slide08Day3: React.FC = () => {
                 background: 'linear-gradient(180deg, transparent 52%, rgba(15,30,46,0.82) 100%)',
               }}
             />
+            <ImageSourceBadge variant="ai" compact position="top-right" />
             <div
               style={{
                 position: 'absolute',
-                bottom: '0.75rem',
+                bottom: '0.72rem',
                 left: '1rem',
                 right: '1rem',
                 display: 'flex',
@@ -112,8 +113,8 @@ export const Slide08Day3: React.FC = () => {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.42rem',
-                  fontSize: '0.9rem',
+                  gap: '0.4rem',
+                  fontSize: '0.88rem',
                   fontWeight: 600,
                 }}
               >
@@ -131,7 +132,7 @@ export const Slide08Day3: React.FC = () => {
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '1.15rem',
-            marginTop: '1rem',
+            marginTop: '0.95rem',
           }}
         >
           {STOPS.map((stop, idx) => (
@@ -142,37 +143,59 @@ export const Slide08Day3: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.14 + idx * 0.09, duration: 0.48 }}
               style={{
-                padding: '1rem 1.2rem',
+                padding: '0.95rem 1.15rem',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '0.48rem',
+                gap: '0.45rem',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem' }}>
                 <div
                   style={{
-                    width: '2rem',
-                    height: '2rem',
+                    width: '1.95rem',
+                    height: '1.95rem',
                     borderRadius: '999px',
                     background: stop.accent,
                     color: '#FFFDF9',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.92rem',
+                    fontSize: '0.9rem',
                     fontWeight: 700,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
+                    flexShrink: 0,
                   }}
                 >
                   {stop.num}
                 </div>
-                <span className="mono-badge">{stop.time}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                  {stop.confirmed && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.22rem',
+                        padding: '0.18rem 0.46rem',
+                        borderRadius: '999px',
+                        background: 'rgba(26, 127, 86, 0.14)',
+                        color: '#146243',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.64rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      <CheckCircle2 size={11} />
+                      GERESERVEERD
+                    </span>
+                  )}
+                  <span className="mono-badge" style={{ fontSize: '0.78rem' }}>{stop.time}</span>
+                </div>
               </div>
 
               <h3
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: '1.28rem',
+                  fontSize: '1.25rem',
                   fontWeight: 700,
                   color: 'var(--ink-dark)',
                   lineHeight: 1.15,
@@ -182,88 +205,63 @@ export const Slide08Day3: React.FC = () => {
                 {stop.title}
               </h3>
 
-              <p style={{ fontSize: '0.92rem', lineHeight: 1.38, color: 'var(--ink-muted)' }}>
+              <p style={{ fontSize: '0.89rem', lineHeight: 1.38, color: 'var(--ink-muted)' }}>
                 {stop.desc}
               </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Bottom Evening Choice Strip: Optie A vs Optie B */}
+        {/* Bottom Afsluiter & Avond Strip */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.38, duration: 0.5 }}
           style={{
-            marginTop: '1rem',
-            padding: '0.78rem 1rem',
+            marginTop: '0.95rem',
+            padding: '0.82rem 1.25rem',
             borderRadius: '0.88rem',
             background: 'var(--bg-dark)',
             color: 'var(--ink-cream)',
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '0.9rem',
+            gridTemplateColumns: '1.22fr 0.92fr',
+            gap: '1.15rem',
+            alignItems: 'center',
           }}
         >
-          <button
-            type="button"
-            onClick={() => setEveningOption('A')}
-            style={{
-              textAlign: 'left',
-              cursor: 'pointer',
-              padding: '0.62rem 0.9rem',
-              borderRadius: '0.65rem',
-              border: `1px solid ${eveningOption === 'A' ? 'rgba(124,218,218,0.6)' : 'rgba(250,247,242,0.14)'}`,
-              background: eveningOption === 'A' ? 'rgba(31, 122, 122, 0.24)' : 'rgba(250,247,242,0.04)',
-              color: 'var(--ink-cream)',
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '0.65rem',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            <Waves size={18} color="#7CDADA" style={{ flexShrink: 0, marginTop: '0.14rem' }} />
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.68rem' }}>
+            <CakeSlice size={18} color="var(--copper-soft)" style={{ flexShrink: 0, marginTop: '0.12rem' }} />
             <div style={{ fontSize: '0.86rem', lineHeight: 1.36 }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: '#7CDADA', fontWeight: 700 }}>
-                AVOND OPTIE A · TERUG + ZWEMMEN + DICHTBIJ
-              </div>
-              <div style={{ color: 'var(--ink-cream-soft)', marginTop: '0.14rem' }}>
-                <strong style={{ color: '#FFFDF9' }}>16:45–18:15</strong> Eigen zwembad →{' '}
-                <strong style={{ color: '#FFFDF9' }}>18:45</strong> <strong>Le Moulin de Connelles</strong> (150 m,
-                4,7★) of Thais bij <strong>Le Sabaidee</strong> (4,7★).
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--copper-soft)', fontWeight: 700 }}>
+                16:00 – 17:15 · DAME CAKES (+ OPT. LA RÉGALIÈRE)
+              </span>
+              <div style={{ color: 'var(--ink-cream-soft)', marginTop: '0.1rem' }}>
+                Opwarmen met huisgemaakte taart en warme chocolademelk in de bloemrijke salon de thé{' '}
+                <strong style={{ color: '#FFFDF9' }}>Dame Cakes</strong> (of vroeg &amp; licht crêpes bij{' '}
+                <em>La Régalière</em>).
               </div>
             </div>
-          </button>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setEveningOption('B')}
+          <div
             style={{
-              textAlign: 'left',
-              cursor: 'pointer',
-              padding: '0.62rem 0.9rem',
-              borderRadius: '0.65rem',
-              border: `1px solid ${eveningOption === 'B' ? 'rgba(223,173,107,0.6)' : 'rgba(250,247,242,0.14)'}`,
-              background: eveningOption === 'B' ? 'rgba(201, 138, 62, 0.22)' : 'rgba(250,247,242,0.04)',
-              color: 'var(--ink-cream)',
               display: 'flex',
               alignItems: 'flex-start',
-              gap: '0.65rem',
-              transition: 'all 0.2s ease',
+              gap: '0.68rem',
+              borderLeft: '1px solid rgba(250,247,242,0.16)',
+              paddingLeft: '1.1rem',
             }}
           >
-            <Utensils size={18} color="var(--copper-soft)" style={{ flexShrink: 0, marginTop: '0.14rem' }} />
+            <Waves size={18} color="#7CDADA" style={{ flexShrink: 0, marginTop: '0.12rem' }} />
             <div style={{ fontSize: '0.86rem', lineHeight: 1.36 }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--copper-soft)', fontWeight: 700 }}>
-                AVOND OPTIE B · CRÊPES IN ROUEN + AVONDDUIK
-              </div>
-              <div style={{ color: 'var(--ink-cream-soft)', marginTop: '0.14rem' }}>
-                <strong style={{ color: '#FFFDF9' }}>17:30</strong> <strong>La Régalière</strong> (tot 22:00) of{' '}
-                <strong style={{ color: '#FFFDF9' }}>19:00</strong> <strong>Crêperie Rouennaise</strong> → afsluitende
-                duik op het resort (tot 21:00).
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: '#7CDADA', fontWeight: 700 }}>
+                18:30 – 20:30 · AVONDDUIK OP EIGEN COMPLEX
+              </span>
+              <div style={{ color: 'var(--ink-cream-soft)', marginTop: '0.1rem' }}>
+                Terug in Connelles voor een lange avondduik in het verwarmde binnenzwembad &amp; bubbelbad.
               </div>
             </div>
-          </button>
+          </div>
         </motion.div>
       </div>
     </div>

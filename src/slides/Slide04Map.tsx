@@ -7,7 +7,17 @@ const ACCENT_HEX: Record<MapLocation['accent'], string> = {
   copper: '#C98A3E',
   teal: '#1F7A7A',
   terracotta: '#B85D43',
-  volvo: '#B8292F',
+  slate: '#26415E',
+};
+
+const LABEL_OFFSETS: Record<string, { dx: number; dy: number; width: number }> = {
+  hilversum: { dx: -22, dy: 25, width: 102 },
+  connelles: { dx: 0, dy: -24, width: 106 },
+  'saint-pierre': { dx: -16, dy: 26, width: 164 },
+  'les-andelys': { dx: 12, dy: -24, width: 112 },
+  'val-de-reuil': { dx: 0, dy: 26, width: 112 },
+  'grand-quevilly': { dx: 26, dy: 26, width: 136 },
+  rouen: { dx: 0, dy: -24, width: 84 },
 };
 
 export const Slide04Map: React.FC = () => {
@@ -17,7 +27,10 @@ export const Slide04Map: React.FC = () => {
 
   return (
     <div className="slide slide--light">
-      <div className="slide-inner" style={{ paddingTop: '3.8rem', justifyContent: 'space-between' }}>
+      <div
+        className="slide-inner"
+        style={{ paddingTop: '3.7rem', paddingBottom: '2.7rem', justifyContent: 'space-between' }}
+      >
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -28,9 +41,9 @@ export const Slide04Map: React.FC = () => {
           <div>
             <div className="eyebrow eyebrow--teal">
               <span className="eyebrow-rule" />
-              INTERACTIEVE REGIOKAART · KLIK OP EEN BESTEMMING
+              INTERACTIEVE REGIOKAART · 7 KLIKBARE STOPS
             </div>
-            <h2 className="slide-title slide-title--lg" style={{ marginTop: '0.45rem' }}>
+            <h2 className="slide-title slide-title--lg" style={{ marginTop: '0.4rem' }}>
               Alles binnen handbereik
             </h2>
           </div>
@@ -38,13 +51,13 @@ export const Slide04Map: React.FC = () => {
             style={{
               maxWidth: '30rem',
               textAlign: 'right',
-              fontSize: '1rem',
+              fontSize: '0.98rem',
               color: 'var(--ink-muted)',
               lineHeight: 1.4,
             }}
           >
-            Geen drukke omwegen: vanaf onze thuisbasis aan de Seine ligt elk hoogtepunt op{' '}
-            <strong style={{ color: 'var(--ink-dark)' }}>17 tot 50 minuten</strong> rijden.
+            Vanaf onze thuisbasis aan de Seine ligt elk hoogtepunt op{' '}
+            <strong style={{ color: 'var(--ink-dark)' }}>23 tot 50 minuten</strong> rijden.
           </p>
         </motion.div>
 
@@ -52,9 +65,9 @@ export const Slide04Map: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.42fr 1fr',
-            gap: '1.8rem',
-            marginTop: '1.25rem',
+            gridTemplateColumns: '1.46fr 1fr',
+            gap: '1.65rem',
+            marginTop: '1.05rem',
             flex: 1,
             minHeight: 0,
           }}
@@ -72,13 +85,13 @@ export const Slide04Map: React.FC = () => {
             }}
           >
             <svg
-              viewBox="0 0 760 410"
+              viewBox="0 0 760 400"
               style={{ width: '100%', height: '100%', display: 'block' }}
               role="img"
-              aria-label="Interactieve routekaart van Hilversum naar Connelles en uitjes in Normandië"
+              aria-label="Interactieve routekaart van Hilversum naar Connelles en 7 bestemmingen in Normandië"
             >
               <defs>
-                <radialGradient id="normandyGlow" cx="45%" cy="62%" r="52%">
+                <radialGradient id="normandyGlow" cx="46%" cy="62%" r="52%">
                   <stop offset="0%" stopColor="#1F7A7A" stopOpacity="0.11" />
                   <stop offset="100%" stopColor="#1F7A7A" stopOpacity="0" />
                 </radialGradient>
@@ -87,25 +100,24 @@ export const Slide04Map: React.FC = () => {
                 </filter>
               </defs>
 
-              {/* Soft regional glow & subtle topographic rings around Connelles */}
-              <rect width="760" height="410" fill="url(#normandyGlow)" />
-              <circle cx={base.x} cy={base.y} r="95" fill="none" stroke="rgba(31,122,122,0.16)" strokeDasharray="4 6" />
-              <circle cx={base.x} cy={base.y} r="175" fill="none" stroke="rgba(201,138,62,0.16)" strokeDasharray="4 8" />
+              <rect width="760" height="400" fill="url(#normandyGlow)" style={{ pointerEvents: 'none' }} />
+              <circle cx={base.x} cy={base.y} r="92" fill="none" stroke="rgba(31,122,122,0.16)" strokeDasharray="4 6" style={{ pointerEvents: 'none' }} />
+              <circle cx={base.x} cy={base.y} r="185" fill="none" stroke="rgba(201,138,62,0.16)" strokeDasharray="4 8" style={{ pointerEvents: 'none' }} />
 
-              {/* Subtle Compass & Region labels */}
+              {/* Subtle Region Labels */}
               <text
-                x="32"
-                y="42"
+                x="28"
+                y="38"
                 fill="rgba(30,36,43,0.34)"
                 fontFamily="JetBrains Mono, monospace"
                 fontSize="11"
-                letterSpacing="2.5"
+                letterSpacing="2.4"
               >
                 NORMANDIË · SEINE-VALLEI
               </text>
               <text
                 x="560"
-                y="34"
+                y="32"
                 fill="rgba(30,36,43,0.34)"
                 fontFamily="JetBrains Mono, monospace"
                 fontSize="11"
@@ -116,15 +128,15 @@ export const Slide04Map: React.FC = () => {
 
               {/* Meandering Seine River */}
               <path
-                d="M 48 92 C 110 112, 132 162, 185 158 C 235 154, 240 218, 294 238 C 332 252, 344 282, 392 268 C 438 254, 464 316, 514 312 C 562 308, 614 345, 705 362"
+                d="M 40 96 C 110 110, 134 152, 184 152 C 232 152, 232 222, 294 248 C 344 268, 372 280, 422 266 C 472 252, 502 282, 542 308 C 584 334, 640 356, 720 368"
                 fill="none"
                 stroke="#1F7A7A"
-                strokeOpacity="0.28"
+                strokeOpacity="0.26"
                 strokeWidth="16"
                 strokeLinecap="round"
               />
               <path
-                d="M 48 92 C 110 112, 132 162, 185 158 C 235 154, 240 218, 294 238 C 332 252, 344 282, 392 268 C 438 254, 464 316, 514 312 C 562 308, 614 345, 705 362"
+                d="M 40 96 C 110 110, 134 152, 184 152 C 232 152, 232 222, 294 248 C 344 268, 372 280, 422 266 C 472 252, 502 282, 542 308 C 584 334, 640 356, 720 368"
                 fill="none"
                 stroke="#1F7A7A"
                 strokeOpacity="0.65"
@@ -132,8 +144,8 @@ export const Slide04Map: React.FC = () => {
                 strokeLinecap="round"
               />
               <text
-                x="558"
-                y="346"
+                x="636"
+                y="344"
                 fill="#1F7A7A"
                 opacity="0.72"
                 fontFamily="Playfair Display, Georgia, serif"
@@ -145,26 +157,26 @@ export const Slide04Map: React.FC = () => {
 
               {/* Main A29 Roadtrip Curve: Hilversum -> Connelles */}
               <path
-                d="M 648 66 C 590 132, 512 168, 356 262"
+                d="M 656 62 C 594 128, 520 164, 368 256"
                 fill="none"
-                stroke="#B8292F"
-                strokeOpacity="0.45"
+                stroke="#C98A3E"
+                strokeOpacity="0.6"
                 strokeWidth="3.2"
                 strokeDasharray="8 6"
                 strokeLinecap="round"
               />
               <text
-                x="498"
-                y="138"
-                fill="#8E2328"
+                x="504"
+                y="136"
+                fill="#8C5B1D"
                 fontFamily="JetBrains Mono, monospace"
                 fontSize="11"
-                fontWeight="600"
+                fontWeight="700"
               >
                 544 km · A29
               </text>
 
-              {/* Local Trip Spokes from Connelles to outings */}
+              {/* Local Trip Spokes from Connelles */}
               {MAP_LOCATIONS.filter((l) => !l.isBase && l.id !== 'hilversum').map((loc) => {
                 const isSelected = loc.id === active.id;
                 return (
@@ -174,39 +186,28 @@ export const Slide04Map: React.FC = () => {
                     y1={base.y}
                     x2={loc.x}
                     y2={loc.y}
-                    stroke={isSelected ? ACCENT_HEX[loc.accent] : 'rgba(30,36,43,0.2)'}
-                    strokeWidth={isSelected ? 3.2 : 1.6}
+                    stroke={isSelected ? ACCENT_HEX[loc.accent] : 'rgba(30,36,43,0.18)'}
+                    strokeWidth={isSelected ? 3 : 1.5}
                     strokeDasharray={isSelected ? 'none' : '4 5'}
                   />
                 );
               })}
 
-              {/* Animated Miniature Red Volvo V60 gliding to the active pin */}
+              {/* Animated Neutral Traveler Marker gliding to the active pin */}
               <motion.g
                 initial={false}
-                animate={{ x: active.x, y: active.y - 31 }}
-                transition={{ type: 'spring', stiffness: 110, damping: 18 }}
+                animate={{ x: active.x, y: active.y }}
+                transition={{ type: 'spring', stiffness: 120, damping: 18 }}
                 style={{ pointerEvents: 'none' }}
               >
-                <g transform="translate(-19, -11)">
-                  <rect x="2" y="6" width="34" height="10" rx="3.5" fill="#B8292F" />
-                  <path d="M 8 6 L 13 1 L 27 1 L 32 6 Z" fill="#D23B41" />
-                  <path d="M 13.5 2.5 L 18.5 2.5 L 18.5 6 L 10.5 6 Z" fill="#D8E8F2" />
-                  <path d="M 20 2.5 L 26 2.5 L 29.5 6 L 20 6 Z" fill="#D8E8F2" />
-                  <circle cx="9.5" cy="16" r="3.2" fill="#1E242B" />
-                  <circle cx="9.5" cy="16" r="1.4" fill="#D4D9DF" />
-                  <circle cx="28.5" cy="16" r="3.2" fill="#1E242B" />
-                  <circle cx="28.5" cy="16" r="1.4" fill="#D4D9DF" />
-                  <rect x="34.5" y="8" width="2.2" height="3" rx="0.8" fill="#FFE8A3" />
-                </g>
+                <circle r="19" fill="none" stroke={ACCENT_HEX[active.accent]} strokeWidth="2" strokeOpacity="0.55" strokeDasharray="3 3" />
               </motion.g>
 
               {/* Clickable Destination Pins */}
               {MAP_LOCATIONS.map((loc) => {
                 const isSelected = loc.id === active.id;
                 const color = ACCENT_HEX[loc.accent];
-                const labelOffsetY = loc.id === 'val-de-reuil' ? -18 : 27;
-                const labelOffsetX = loc.id === 'val-de-reuil' ? -52 : loc.id === 'hilversum' ? -26 : 0;
+                const off = LABEL_OFFSETS[loc.id] ?? { dx: 0, dy: 25, width: 112 };
 
                 return (
                   <g
@@ -225,30 +226,27 @@ export const Slide04Map: React.FC = () => {
                     }}
                   >
                     {isSelected && (
-                      <circle r="21" fill={color} fillOpacity="0.2">
-                        <animate attributeName="r" values="14;23;14" dur="2.1s" repeatCount="indefinite" />
-                        <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.1s" repeatCount="indefinite" />
+                      <circle r="18" fill={color} fillOpacity="0.18">
+                        <animate attributeName="r" values="13;22;13" dur="2.1s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="0.30;0.06;0.30" dur="2.1s" repeatCount="indefinite" />
                       </circle>
                     )}
                     <circle
-                      r={loc.isBase ? 13 : isSelected ? 11.5 : 9}
+                      r={loc.isBase ? 12 : isSelected ? 10.5 : 8.5}
                       fill={isSelected ? color : '#FFFDF8'}
                       stroke={color}
-                      strokeWidth={isSelected ? 3.5 : 3}
+                      strokeWidth={isSelected ? 3.2 : 2.8}
                       filter="url(#pinShadow)"
                     />
-                    <circle
-                      r={loc.isBase ? 4.5 : 3.5}
-                      fill={isSelected ? '#FFFDF8' : color}
-                    />
-                    <g transform={`translate(${labelOffsetX}, ${labelOffsetY})`}>
+                    <circle r={loc.isBase ? 4 : 3.2} fill={isSelected ? '#FFFDF8' : color} />
+                    <g transform={`translate(${off.dx}, ${off.dy})`}>
                       <rect
-                        x="-58"
-                        y="-12"
-                        width="116"
-                        height="22"
+                        x={-off.width / 2}
+                        y="-11"
+                        width={off.width}
+                        height="21"
                         rx="6"
-                        fill={isSelected ? '#0F1E2E' : 'rgba(255, 253, 248, 0.92)'}
+                        fill={isSelected ? '#0F1E2E' : 'rgba(255, 253, 248, 0.94)'}
                         stroke={isSelected ? color : 'rgba(30,36,43,0.14)'}
                         strokeWidth="1"
                       />
@@ -258,7 +256,7 @@ export const Slide04Map: React.FC = () => {
                         textAnchor="middle"
                         fill={isSelected ? '#FAF7F2' : '#1E242B'}
                         fontFamily="Plus Jakarta Sans, sans-serif"
-                        fontSize="11.5"
+                        fontSize="10.8"
                         fontWeight="700"
                       >
                         {loc.name}
@@ -269,14 +267,14 @@ export const Slide04Map: React.FC = () => {
               })}
             </svg>
 
-            {/* Quick Tap Selector Strip for S23 Ultra & TV Remote */}
+            {/* Quick Tap Selector Strip for all 7 Stops */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.7rem 0.95rem',
-                background: 'rgba(255, 253, 248, 0.85)',
+                gap: '0.38rem',
+                padding: '0.62rem 0.85rem',
+                background: 'rgba(255, 253, 248, 0.88)',
                 borderTop: '1px solid var(--line-light)',
                 flexWrap: 'wrap',
               }}
@@ -289,13 +287,13 @@ export const Slide04Map: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedId(loc.id)}
                     style={{
-                      padding: '0.35rem 0.75rem',
+                      padding: '0.3rem 0.66rem',
                       borderRadius: '999px',
                       border: `1px solid ${isSelected ? ACCENT_HEX[loc.accent] : 'var(--line-light)'}`,
                       background: isSelected ? ACCENT_HEX[loc.accent] : 'var(--bg-light-elevated)',
                       color: isSelected ? '#FFFDF9' : 'var(--ink-dark)',
                       fontFamily: 'var(--font-body)',
-                      fontSize: '0.82rem',
+                      fontSize: '0.76rem',
                       fontWeight: 600,
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
@@ -316,16 +314,16 @@ export const Slide04Map: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28 }}
+              transition={{ duration: 0.26 }}
               style={{
-                padding: '1.7rem 1.85rem',
+                padding: '1.55rem 1.7rem',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
               }}
             >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <span
                     className="mono-badge"
                     style={{
@@ -350,10 +348,10 @@ export const Slide04Map: React.FC = () => {
                 <h3
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: '2.1rem',
+                    fontSize: '1.95rem',
                     fontWeight: 700,
                     color: 'var(--ink-dark)',
-                    marginTop: '1rem',
+                    marginTop: '0.9rem',
                     lineHeight: 1.1,
                   }}
                 >
@@ -361,25 +359,26 @@ export const Slide04Map: React.FC = () => {
                 </h3>
                 <div
                   style={{
-                    fontSize: '0.96rem',
+                    fontSize: '0.92rem',
                     fontWeight: 600,
                     color: ACCENT_HEX[active.accent],
-                    marginTop: '0.3rem',
+                    marginTop: '0.28rem',
                     display: 'flex',
-                    alignItems: 'center',
+                    alignItems: 'flex-start',
                     gap: '0.38rem',
+                    lineHeight: 1.35,
                   }}
                 >
-                  <MapPin size={15} />
-                  {active.subtitle}
+                  <MapPin size={15} style={{ flexShrink: 0, marginTop: '0.14rem' }} />
+                  <span>{active.subtitle}</span>
                 </div>
 
                 <p
                   style={{
-                    fontSize: '1.08rem',
-                    lineHeight: 1.5,
+                    fontSize: '1.03rem',
+                    lineHeight: 1.48,
                     color: 'var(--ink-dark)',
-                    marginTop: '1.05rem',
+                    marginTop: '0.95rem',
                   }}
                 >
                   {active.highlight}
@@ -387,12 +386,12 @@ export const Slide04Map: React.FC = () => {
 
                 <div
                   style={{
-                    marginTop: '1.25rem',
-                    paddingTop: '1.05rem',
+                    marginTop: '1.1rem',
+                    paddingTop: '0.95rem',
                     borderTop: '1px solid var(--line-light)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.68rem',
+                    gap: '0.62rem',
                   }}
                 >
                   {active.details.map((d) => (
@@ -401,16 +400,16 @@ export const Slide04Map: React.FC = () => {
                       style={{
                         display: 'flex',
                         alignItems: 'flex-start',
-                        gap: '0.55rem',
-                        fontSize: '0.98rem',
+                        gap: '0.52rem',
+                        fontSize: '0.94rem',
                         color: 'var(--ink-muted)',
-                        lineHeight: 1.38,
+                        lineHeight: 1.36,
                       }}
                     >
                       <CheckCircle2
-                        size={17}
+                        size={16}
                         color={ACCENT_HEX[active.accent]}
-                        style={{ flexShrink: 0, marginTop: '0.16rem' }}
+                        style={{ flexShrink: 0, marginTop: '0.15rem' }}
                       />
                       <span>{d}</span>
                     </div>
@@ -420,14 +419,14 @@ export const Slide04Map: React.FC = () => {
 
               <div
                 style={{
-                  marginTop: '1rem',
+                  marginTop: '0.85rem',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.76rem',
+                  fontSize: '0.73rem',
                   color: 'var(--ink-subtle)',
                   letterSpacing: '0.06em',
                 }}
               >
-                TIP: TIK OP EEN PIN OP DE KAART OF HIERNAST OM DE RODE VOLVO V60 TE LATEN RIJDEN
+                TIK OP EEN PIN OP DE KAART OF ONDERAAN VOOR REISTIJD &amp; HOOGTEPUNTEN
               </div>
             </motion.div>
           </AnimatePresence>

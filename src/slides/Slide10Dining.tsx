@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, ChevronDown, ChevronUp, Star, UtensilsCrossed } from 'lucide-react';
-import { RESTAURANTS, type RestaurantCardData } from '../data/presentationData';
+import { Heart, ChevronDown, ChevronUp, CheckCircle2, UtensilsCrossed } from 'lucide-react';
+import { DINING_DAYS, type DiningDayCard } from '../data/presentationData';
+import { ImageSourceBadge } from '../components/ImageSourceBadge';
 
-const VOTES_STORAGE_KEY = 'normandie2026_restaurant_votes_v2';
+const VOTES_STORAGE_KEY = 'normandie2026_restaurant_votes_v3';
 
-const ACCENT_STYLES: Record<RestaurantCardData['accent'], { bg: string; fg: string; tint: string }> = {
+const ACCENT_STYLES: Record<DiningDayCard['accent'], { bg: string; fg: string; tint: string }> = {
   copper: { bg: '#C98A3E', fg: '#FFFDF9', tint: 'rgba(201, 138, 62, 0.13)' },
   teal: { bg: '#1F7A7A', fg: '#FFFDF9', tint: 'rgba(31, 122, 122, 0.12)' },
   terracotta: { bg: '#B85D43', fg: '#FFFDF9', tint: 'rgba(184, 93, 67, 0.12)' },
@@ -21,9 +22,9 @@ export const Slide10Dining: React.FC = () => {
       // ignore storage errors
     }
     return {
-      'zondag-au-bureau': 0,
-      'maandag-comptoir-du-malt': 0,
-      'dinsdag-afsluiting': 0,
+      'zondag-canisses': 0,
+      'maandag-big-beef': 0,
+      'dinsdag-boom-boom': 0,
     };
   });
 
@@ -46,7 +47,7 @@ export const Slide10Dining: React.FC = () => {
     <div className="slide slide--light">
       <div
         className="slide-inner"
-        style={{ paddingTop: '3.75rem', paddingBottom: '2.7rem', justifyContent: 'space-between' }}
+        style={{ paddingTop: '3.7rem', paddingBottom: '2.7rem', justifyContent: 'space-between' }}
       >
         {/* Header */}
         <motion.div
@@ -68,34 +69,35 @@ export const Slide10Dining: React.FC = () => {
           <div
             style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.8rem',
+              fontSize: '0.78rem',
               color: 'var(--ink-muted)',
               textAlign: 'right',
             }}
           >
-            Tik op het hartje om te stemmen (max 5 gezinsleden) · Klik op Plan B voor alternatieven
+            Alle 3 hoofdetentjes staan vast · Tik op het hartje om je favoriet te stemmen!
           </div>
         </motion.div>
 
-        {/* 3 Interactive Restaurant Cards (Zondag / Maandag / Dinsdag) */}
+        {/* 3 Definitive Day Cards with Green Bevestigd Badges & Family Heart Votes */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '1.3rem',
-            marginTop: '1.15rem',
+            marginTop: '1.1rem',
             flex: 1,
             minHeight: 0,
           }}
         >
-          {RESTAURANTS.map((r, idx) => {
-            const style = ACCENT_STYLES[r.accent];
-            const isExpanded = expandedId === r.id;
-            const voteCount = votes[r.id] ?? 0;
+          {DINING_DAYS.map((day, idx) => {
+            const style = ACCENT_STYLES[day.accent];
+            const isExpanded = expandedId === day.id;
+            const voteCount = votes[day.id] ?? 0;
+            const res = day.confirmedRestaurant;
 
             return (
               <motion.div
-                key={r.id}
+                key={day.id}
                 className="surface-card"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -110,21 +112,32 @@ export const Slide10Dining: React.FC = () => {
                 }}
               >
                 <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-                  {/* Day & Rating Row */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  {/* Day & Green Bevestigd Row */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.45rem' }}>
                     <span className="mono-badge" style={{ background: style.bg, color: style.fg }}>
-                      {r.dayLabel}
+                      {day.dayLabel}
                     </span>
                     <span
-                      className="mono-badge"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.28rem' }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.26rem',
+                        padding: '0.24rem 0.56rem',
+                        borderRadius: '999px',
+                        background: 'rgba(26, 127, 86, 0.14)',
+                        border: '1px solid rgba(26, 127, 86, 0.32)',
+                        color: '#146243',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                      }}
                     >
-                      <Star size={13} fill="#C98A3E" color="#C98A3E" />
-                      {r.rating.replace('★', '')}
+                      <CheckCircle2 size={13} />
+                      Bevestigd
                     </span>
                   </div>
 
-                  {/* Restaurant Name */}
+                  {/* Confirmed Restaurant Name */}
                   <h3
                     style={{
                       fontFamily: 'var(--font-display)',
@@ -135,21 +148,21 @@ export const Slide10Dining: React.FC = () => {
                       lineHeight: 1.12,
                     }}
                   >
-                    {r.name}
+                    {res.name}
                   </h3>
                   <div
                     style={{
                       fontFamily: 'var(--font-mono)',
-                      fontSize: '0.75rem',
+                      fontSize: '0.74rem',
                       color: style.bg,
                       fontWeight: 600,
                       marginTop: '0.18rem',
                     }}
                   >
-                    {r.location} · {r.mealLabel}
+                    {res.time} · {res.location}
                   </div>
 
-                  {/* Expandable Content Area */}
+                  {/* Expandable Main vs Overdag/Extra Stops */}
                   <AnimatePresence mode="wait">
                     {!isExpanded ? (
                       <motion.div
@@ -158,32 +171,33 @@ export const Slide10Dining: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.2 }}
-                        style={{ marginTop: '0.65rem' }}
+                        style={{ marginTop: '0.68rem', display: 'flex', flexDirection: 'column', gap: '0.52rem' }}
                       >
-                        <div
-                          style={{
-                            fontSize: '0.95rem',
-                            fontWeight: 600,
-                            color: 'var(--ink-dark)',
-                            lineHeight: 1.36,
-                          }}
-                        >
-                          {r.dishes}
-                        </div>
-                        <p
-                          style={{
-                            fontSize: '0.9rem',
-                            color: 'var(--ink-muted)',
-                            marginTop: '0.42rem',
-                            lineHeight: 1.36,
-                          }}
-                        >
-                          {r.whyGreat}
+                        <p style={{ fontSize: '0.94rem', color: 'var(--ink-dark)', lineHeight: 1.4 }}>
+                          {res.desc}
                         </p>
+                        {day.extraStops[0] && (
+                          <div
+                            style={{
+                              padding: '0.5rem 0.7rem',
+                              borderRadius: '0.54rem',
+                              background: style.tint,
+                              fontSize: '0.84rem',
+                              lineHeight: 1.32,
+                            }}
+                          >
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', fontWeight: 700, color: style.bg }}>
+                              {day.extraStops[0].time} · {day.extraStops[0].label}
+                            </span>
+                            <div style={{ fontWeight: 700, color: 'var(--ink-dark)', marginTop: '0.08rem' }}>
+                              {day.extraStops[0].name}
+                            </div>
+                          </div>
+                        )}
                       </motion.div>
                     ) : (
                       <motion.div
-                        key="alt"
+                        key="extra"
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
@@ -204,21 +218,23 @@ export const Slide10Dining: React.FC = () => {
                             fontWeight: 700,
                           }}
                         >
-                          PLAN B &amp; ALTERNATIEVEN
+                          OVERDAG &amp; EXTRA ADRESJES
                         </div>
-                        {r.alternatives.map((alt) => (
+                        {day.extraStops.map((st) => (
                           <div
-                            key={alt.name}
+                            key={st.name}
                             style={{
-                              padding: '0.45rem 0.65rem',
+                              padding: '0.44rem 0.65rem',
                               borderRadius: '0.5rem',
                               background: style.tint,
-                              fontSize: '0.83rem',
+                              fontSize: '0.82rem',
                               lineHeight: 1.3,
                             }}
                           >
-                            <strong style={{ color: 'var(--ink-dark)' }}>{alt.name}</strong>
-                            <div style={{ color: 'var(--ink-muted)', marginTop: '0.06rem' }}>{alt.note}</div>
+                            <strong style={{ color: 'var(--ink-dark)' }}>
+                              {st.time} · {st.name}
+                            </strong>
+                            <div style={{ color: 'var(--ink-muted)', marginTop: '0.06rem' }}>{st.note}</div>
                           </div>
                         ))}
                       </motion.div>
@@ -226,11 +242,11 @@ export const Slide10Dining: React.FC = () => {
                   </AnimatePresence>
                 </div>
 
-                {/* Bottom Card Controls: Vote Heart + Plan B Expand Button */}
+                {/* Bottom Card Controls: Vote Heart + Overdag/Details Toggle */}
                 <div
                   style={{
-                    marginTop: '0.68rem',
-                    paddingTop: '0.66rem',
+                    marginTop: '0.65rem',
+                    paddingTop: '0.62rem',
                     borderTop: '1px solid var(--line-light)',
                     display: 'flex',
                     alignItems: 'center',
@@ -241,19 +257,19 @@ export const Slide10Dining: React.FC = () => {
                 >
                   <button
                     type="button"
-                    onClick={() => handleVote(r.id)}
-                    aria-label={`Stem op ${r.name}, nu ${voteCount} van 5 stemmen`}
+                    onClick={() => handleVote(day.id)}
+                    aria-label={`Stem op ${res.name}, nu ${voteCount} van 5 stemmen`}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.42rem',
-                      padding: '0.42rem 0.82rem',
+                      gap: '0.4rem',
+                      padding: '0.4rem 0.8rem',
                       borderRadius: '999px',
                       border: `1px solid ${voteCount > 0 ? '#C93B4B' : 'var(--line-light-strong)'}`,
                       background: voteCount > 0 ? 'rgba(201, 59, 75, 0.1)' : 'var(--bg-light)',
                       color: voteCount > 0 ? '#B52B3B' : 'var(--ink-dark)',
                       fontFamily: 'var(--font-mono)',
-                      fontSize: '0.82rem',
+                      fontSize: '0.8rem',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}
@@ -268,24 +284,24 @@ export const Slide10Dining: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => setExpandedId(isExpanded ? null : r.id)}
+                    onClick={() => setExpandedId(isExpanded ? null : day.id)}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.32rem',
-                      padding: '0.42rem 0.82rem',
+                      gap: '0.3rem',
+                      padding: '0.4rem 0.8rem',
                       borderRadius: '999px',
                       border: '1px solid var(--line-light-strong)',
                       background: isExpanded ? 'var(--bg-dark)' : 'var(--bg-light-elevated)',
                       color: isExpanded ? '#FFFDF9' : 'var(--ink-dark)',
                       fontFamily: 'var(--font-body)',
-                      fontSize: '0.82rem',
+                      fontSize: '0.8rem',
                       fontWeight: 600,
                       cursor: 'pointer',
                     }}
                   >
-                    {isExpanded ? 'Hoofdkeuze' : 'Plan B & opties'}
-                    {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                    {isExpanded ? 'Hoofdkeuze' : 'Overdag & tips'}
+                    {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </button>
                 </div>
               </motion.div>
@@ -293,7 +309,7 @@ export const Slide10Dining: React.FC = () => {
           })}
         </div>
 
-        {/* Bottom Lunch & Crêpes Strip */}
+        {/* Bottom Culinary Highlights Strip with AI Dining Photo */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -312,7 +328,7 @@ export const Slide10Dining: React.FC = () => {
           <div style={{ position: 'relative', height: '100%', minHeight: '5.1rem' }}>
             <img
               src="./images/normandy-dining.jpg"
-              alt="Normandische galettes, burger en warme chocolademelk"
+              alt="Sfeerimpressie van een gezellige Normandische eettafel"
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
             <div
@@ -322,40 +338,49 @@ export const Slide10Dining: React.FC = () => {
                 background: 'linear-gradient(90deg, transparent 50%, #0F1E2E 100%)',
               }}
             />
+            <ImageSourceBadge variant="ai" compact position="bottom-left" />
           </div>
 
           <div style={{ padding: '0.7rem 0.95rem' }}>
             <div
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.71rem',
+                fontSize: '0.7rem',
                 color: '#7CDADA',
                 fontWeight: 700,
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.32rem',
+                gap: '0.3rem',
               }}
             >
-              <UtensilsCrossed size={12} /> MAANDAGLUNCH · 4,7★
+              <UtensilsCrossed size={12} /> MAANDAG · 12:15 (TOT 13:30)
             </div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 700, marginTop: '0.16rem' }}>Lm La Brasserie</div>
-            <div style={{ fontSize: '0.82rem', color: 'var(--ink-cream-soft)' }}>Les Andelys · na Kasteel Gaillard</div>
+            <div style={{ fontSize: '0.9rem', fontWeight: 700, marginTop: '0.16rem' }}>
+              Le Fournil du Bord de Seine
+            </div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--ink-cream-soft)' }}>
+              Les Andelys · stokbrood, quiches &amp; patisserie
+            </div>
           </div>
 
           <div style={{ padding: '0.7rem 0.95rem', borderLeft: '1px solid rgba(250,247,242,0.14)' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.71rem', color: 'var(--copper-soft)', fontWeight: 700 }}>
-              DINSDAGLUNCH · 4,5★
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--copper-soft)', fontWeight: 700 }}>
+              DINSDAG · 09:40 KOFFIE
             </div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 700, marginTop: '0.16rem' }}>Les Fils à Maman</div>
-            <div style={{ fontSize: '0.82rem', color: 'var(--ink-cream-soft)' }}>Rouen · of brunch Café crème (4,8★)</div>
+            <div style={{ fontSize: '0.9rem', fontWeight: 700, marginTop: '0.16rem' }}>Artefact (Rouen)</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--ink-cream-soft)' }}>
+              Le Fooding-adres · koffie, smoothies &amp; gebak
+            </div>
           </div>
 
           <div style={{ padding: '0.7rem 0.95rem', borderLeft: '1px solid rgba(250,247,242,0.14)' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.71rem', color: 'var(--copper-soft)', fontWeight: 700 }}>
-              DINSDAG CRÊPES / THAIS · 4,7★
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--copper-soft)', fontWeight: 700 }}>
+              DINSDAG · 16:00 AFSLUITER
             </div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 700, marginTop: '0.16rem' }}>Le Sabaidee · La Régalière</div>
-            <div style={{ fontSize: '0.82rem', color: 'var(--ink-cream-soft)' }}>óf Crêperie Rouennaise in Rouen</div>
+            <div style={{ fontSize: '0.9rem', fontWeight: 700, marginTop: '0.16rem' }}>Dame Cakes</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--ink-cream-soft)' }}>
+              Taart &amp; chocomel (+ opt. La Régalière crêpes)
+            </div>
           </div>
         </motion.div>
       </div>

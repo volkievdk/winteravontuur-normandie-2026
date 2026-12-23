@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Waves, KeyRound, Car, Home, Sparkles, Utensils } from 'lucide-react';
+import { Waves, KeyRound, Route, Home, Sparkles, Utensils } from 'lucide-react';
+import { ImageSourceBadge } from '../components/ImageSourceBadge';
 
 const STEPS = [
   {
@@ -14,7 +15,7 @@ const STEPS = [
   {
     time: '10:00',
     title: 'Uitchecken bij Club Wyndham Normandy',
-    desc: 'Sleutels inleveren, koffers in de rode Volvo V60 en rustig op weg naar huis.',
+    desc: 'Sleutels inleveren, koffers in de auto en rustig op weg naar huis.',
     icon: KeyRound,
     accent: 'var(--copper)',
     tint: 'var(--copper-tint)',
@@ -23,9 +24,9 @@ const STEPS = [
     time: '10:00 – 17:30',
     title: 'Terugreis Connelles → Hilversum',
     desc: '545 km (~6u 32m rijtijd + een relaxte lunchstop onderweg). Netjes rond etenstijd weer thuis!',
-    icon: Car,
-    accent: 'var(--volvo-red)',
-    tint: 'var(--volvo-red-tint)',
+    icon: Route,
+    accent: 'var(--bg-dark)',
+    tint: 'rgba(15, 30, 46, 0.09)',
   },
 ];
 
@@ -102,7 +103,7 @@ export const Slide09Day4: React.FC = () => {
                 top: '1.8rem',
                 bottom: '1.8rem',
                 width: '2px',
-                background: 'linear-gradient(180deg, var(--teal) 0%, var(--copper) 50%, var(--volvo-red) 100%)',
+                background: 'linear-gradient(180deg, var(--teal) 0%, var(--copper) 50%, var(--bg-dark) 100%)',
                 opacity: 0.35,
               }}
             />
@@ -117,7 +118,7 @@ export const Slide09Day4: React.FC = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.14 + idx * 0.1, duration: 0.48 }}
                   style={{
-                    padding: '1.1rem 1.3rem',
+                    padding: '1.08rem 1.28rem',
                     marginLeft: '1.1rem',
                     position: 'relative',
                     display: 'flex',
@@ -182,8 +183,8 @@ export const Slide09Day4: React.FC = () => {
               style={{ flex: 1, minHeight: 0 }}
             >
               <img
-                src="./images/volvo-v60-roadtrip.jpg"
-                alt="Rode Volvo V60 op de rustige terugreis vanuit Normandië naar Hilversum"
+                src="./images/connelles/zwembad.jpg"
+                alt="Het echte verwarmde binnenzwembad van Club Wyndham Normandy in Connelles"
               />
               <div
                 style={{
@@ -192,6 +193,7 @@ export const Slide09Day4: React.FC = () => {
                   background: 'linear-gradient(180deg, transparent 54%, rgba(15,30,46,0.84) 100%)',
                 }}
               />
+              <ImageSourceBadge variant="real-photo" label="Echte foto · Connelles" position="top-left" />
               <div
                 style={{
                   position: 'absolute',
@@ -204,8 +206,8 @@ export const Slide09Day4: React.FC = () => {
                   justifyContent: 'space-between',
                 }}
               >
-                <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.18rem' }}>
-                  Ontspannen terug in de rode Volvo V60
+                <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.16rem' }}>
+                  Nog één frisse ochtendduik om 09:00
                 </span>
                 <span className="mono-badge mono-badge--dark">545 km</span>
               </div>
@@ -261,7 +263,7 @@ export const Slide09Day4: React.FC = () => {
                       width: '100%',
                       height: '3px',
                       borderRadius: '999px',
-                      background: 'linear-gradient(90deg, var(--copper) 0%, #7CDADA 50%, #E25258 100%)',
+                      background: 'linear-gradient(90deg, var(--copper) 0%, #7CDADA 50%, var(--copper-soft) 100%)',
                     }}
                   />
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--ink-cream-dim)' }}>

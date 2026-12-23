@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { CalendarDays, Route, Waves, UtensilsCrossed, Car } from 'lucide-react';
+import { CalendarDays, Route, Waves, UtensilsCrossed, Compass } from 'lucide-react';
 
 function useCountUp(target: number, durationMs = 1100, delayMs = 200) {
   const [value, setValue] = useState(0);
@@ -43,11 +43,11 @@ export const Slide02Metrics: React.FC = () => {
       figure: (
         <>
           <span>{days}</span>
-          <span style={{ fontSize: '1.55rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+          <span style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
             {' '}dagen /{' '}
           </span>
           <span>{nights}</span>
-          <span style={{ fontSize: '1.55rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+          <span style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
             {' '}nachten
           </span>
         </>
@@ -58,18 +58,18 @@ export const Slide02Metrics: React.FC = () => {
     {
       id: 'km',
       icon: Route,
-      accent: 'var(--volvo-red)',
-      tint: 'var(--volvo-red-tint)',
+      accent: 'var(--bg-dark)',
+      tint: 'rgba(15, 30, 46, 0.09)',
       figure: (
         <>
           <span>{km}</span>
-          <span style={{ fontSize: '1.75rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+          <span style={{ fontSize: '1.65rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
             {' '}km
           </span>
         </>
       ),
-      label: 'Roadtrip in de rode Volvo V60',
-      detail: 'Van Hilversum via de A29 naar de bocht van de Seine',
+      label: 'Roadtrip naar de bocht van de Seine',
+      detail: 'Van Hilversum via de A29 naar ons landhuis in Connelles',
     },
     {
       id: 'swims',
@@ -79,13 +79,13 @@ export const Slide02Metrics: React.FC = () => {
       figure: (
         <>
           <span>Elke dag</span>
-          <span style={{ fontSize: '1.55rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+          <span style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
             {' '}zwemmen
           </span>
         </>
       ),
       label: 'Onbeperkt op ons eigen complex',
-      detail: 'Verwarmd binnenzwembad & bubbelbad (elke dag 09:00–21:00)',
+      detail: 'Verwarmd binnenzwembad & bubbelbad (elke dag 09:00–21:00, gratis)',
     },
     {
       id: 'cook',
@@ -95,7 +95,7 @@ export const Slide02Metrics: React.FC = () => {
       figure: (
         <>
           <span>0×</span>
-          <span style={{ fontSize: '1.65rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+          <span style={{ fontSize: '1.6rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
             {' '}koken
           </span>
         </>
@@ -107,7 +107,10 @@ export const Slide02Metrics: React.FC = () => {
 
   return (
     <div className="slide slide--light">
-      <div className="slide-inner" style={{ justifyContent: 'space-between', paddingTop: '3.75rem', paddingBottom: '2.75rem' }}>
+      <div
+        className="slide-inner"
+        style={{ justifyContent: 'space-between', paddingTop: '3.75rem', paddingBottom: '2.75rem' }}
+      >
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -129,7 +132,7 @@ export const Slide02Metrics: React.FC = () => {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.6rem',
+              gap: '0.55rem',
               padding: '0.5rem 1rem',
               borderRadius: '999px',
               background: 'var(--bg-light-elevated)',
@@ -139,7 +142,7 @@ export const Slide02Metrics: React.FC = () => {
               color: 'var(--ink-muted)',
             }}
           >
-            <Car size={16} color="var(--volvo-red)" />
+            <Compass size={16} color="var(--copper)" />
             <span>Hilversum → Connelles · 5 reizigers</span>
           </div>
         </motion.div>
